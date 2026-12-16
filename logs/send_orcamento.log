@@ -1,0 +1,2 @@
+[2026-06-08 18:19:40] {"status":"error","ip":"::1","error":"SMTP Error: Could not authenticate.","mailer":"SMTP Error: Could not authenticate.","time":"2026-06-08T18:19:40+02:00"}
+[2026-06-08 18:21:51] {"status":"success","ip":"::1","nome":"teste teste","email":"escrevaparajames@hotmail.com","phone":"48988344166","modelo":"7 XS","time":"2026-06-08T18:21:51+02:00"}

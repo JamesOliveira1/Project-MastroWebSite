@@ -52,8 +52,10 @@ ORDER BY
             $stmt = $conexao->query($sql);
             $resultados = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-            // Paginação simples em memória: aplica offset e limite
+            // Total de registros (para paginação)
             $total = count($resultados);
+            
+            // Paginação simples em memória: aplica offset e limite
             $offset = max(0, (int)$offset);
             $limite = $limite ? max(1, (int)$limite) : $total;
             $fim = min($total, $offset + $limite);
@@ -93,7 +95,7 @@ ORDER BY
         }
     }
 
-    return array('produtos' => $produtos, 'status' => $status, 'offset' => (int)$offset, 'limit' => (int)$limite);
+    return array('produtos' => $produtos, 'status' => $status, 'offset' => (int)$offset, 'limit' => (int)$limite, 'total' => (int)$total);
 }
 
 function gerarExcelSimplificado() {

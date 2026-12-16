@@ -301,20 +301,18 @@ window.addEventListener('load', initProgeneseNavEnhancements);
    * 
    * Testimonials slider
    */
-  new Swiper('.testimonials-slider', {
-    speed: 600,
-    loop: true,
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false
-    },
-    slidesPerView: 'auto',
-    pagination: {
-      el: '.swiper-pagination',
-      type: 'bullets',
-      clickable: true
-    }
-  });
+  if (document.querySelector('.testimonials-insta-swiper')) {
+    new Swiper('.testimonials-insta-swiper', {
+      effect: 'cards',
+      grabCursor: true,
+      speed: 600,
+      loop: true,
+      pagination: {
+        el: '.testimonials-pagination',
+        clickable: true
+      }
+    });
+  }
 
   function getCurrentScroll() {
     return window.pageYOffset || document.documentElement.scrollTop;
@@ -462,13 +460,82 @@ window.addEventListener('load', () => {
    */
   new PureCounter();
 
+  /**
+   * YouTube Player Controls Toggle
+   */
+  document.addEventListener('DOMContentLoaded', function() {
+    const ytContainer = document.getElementById('yt-container-tab1');
+    const ytPlayer = document.getElementById('yt-player-tab1');
+    let controlsShown = false;
+    
+    if (ytContainer && ytPlayer) {
+      // Show controls only on click
+      function showControlsOnce() {
+        if (!controlsShown && ytPlayer.src.includes('controls=0')) {
+          ytPlayer.src = ytPlayer.src.replace('controls=0', 'controls=1');
+          controlsShown = true;
+        }
+      }
+      
+      ytContainer.addEventListener('click', showControlsOnce);
+    }
+
+    // Local video carousel swipe gesture
+    const localReelsContainer = document.querySelector('.local-reels-container');
+    if (localReelsContainer) {
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      function handleSwipe() {
+        const swipeThreshold = 50; // Minimum distance to trigger swipe
+        if (touchEndX - touchStartX > swipeThreshold) {
+          // Swiped right - go to next video
+          if (typeof switchLocalVideo === 'function') {
+            switchLocalVideo();
+          }
+        }
+      }
+
+      localReelsContainer.addEventListener('touchstart', function(e) {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      localReelsContainer.addEventListener('touchend', function(e) {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      }, { passive: true });
+
+      // Also handle mouse drag for desktop
+      let mouseStartX = 0;
+      let isDragging = false;
+
+      localReelsContainer.addEventListener('mousedown', function(e) {
+        mouseStartX = e.screenX;
+        isDragging = true;
+      });
+
+      localReelsContainer.addEventListener('mouseup', function(e) {
+        if (isDragging) {
+          const mouseEndX = e.screenX;
+          const swipeThreshold = 50;
+          if (mouseEndX - mouseStartX > swipeThreshold) {
+            if (typeof switchLocalVideo === 'function') {
+              switchLocalVideo();
+            }
+          }
+          isDragging = false;
+        }
+      });
+    }
+  });
+
 })()
 
  /**
    * Carrossel
    */
 
- var swiper = new Swiper(".swiper:not(.instagram-swiper)", {
+ var swiper = new Swiper(".swiper:not(.instagram-swiper):not(.testimonials-insta-swiper)", {
   effect: "coverflow",
   grabCursor: true,
   centeredSlides: true,

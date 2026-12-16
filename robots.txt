@@ -1,5 +1,7 @@
 # robots.txt for mastrodascia.com.br
 
+User-agent: *
+
 # Permitir tudo por padrão
 Allow: /
 

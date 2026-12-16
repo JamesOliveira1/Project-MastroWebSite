@@ -1,0 +1,17 @@
+FileETag None
+
+<IfModule mod_headers.c>
+    Header unset ETag
+
+    # HTML/PHP: sem cache forte, sempre verifica atualizações
+    <FilesMatch "\.(html|htm|php)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+
+    # Assets (CSS, JS, imagens, fontes): cache longo (1 ano), pois usam versionamento na URL
+    <FilesMatch "\.(css|js|jpg|jpeg|png|gif|svg|webp|woff|woff2|ttf|eot|ico)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>

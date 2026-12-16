@@ -7,7 +7,7 @@ require '../phpmailer/src/Exception.php';
 require '../phpmailer/src/PHPMailer.php';
 require '../phpmailer/src/SMTP.php';
 // Loader de variáveis de ambiente/arquivo seguro
-require __DIR__ . '/config/env.php';
+require __DIR__ . '/config/env2.php';
 
 $response = array('success' => false);
 

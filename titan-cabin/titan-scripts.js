@@ -13,44 +13,86 @@ document.addEventListener('DOMContentLoaded', () => {
   const smoother = ScrollSmoother.create({
     wrapper: '#smooth-wrapper',
     content: '#smooth-content',
-    smooth: 1.5,
-    effects: true, // Enables data-speed and data-lag
+    smooth: 1.8,
+    effects: true,
     smoothTouch: 0.1
   });
 
-  // 1. Smooth Fade & Slide for single [data-aos] elements
-  // We'll use scrub: 1 for a more connected, professional feel
+  const smoothContent = document.querySelector('#smooth-content');
+  if (smoother && smoothContent) {
+    const updateGridOffset = () => {
+      const y = gsap.getProperty(smoothContent, 'y') || 0;
+      smoothContent.style.setProperty('--grid-offset-y', `${-y}px`);
+    };
+
+    updateGridOffset();
+    gsap.ticker.add(updateGridOffset);
+    ScrollTrigger.addEventListener('refresh', updateGridOffset);
+  }
+
+  // 1. Hero Section Enhanced - Typewriter effect on title
+  const heroTitle = document.querySelector('.titan-title');
+  if (heroTitle) {
+    const originalText = heroTitle.textContent;
+    heroTitle.textContent = '';
+    
+    const typewriterTl = gsap.timeline();
+    let charIndex = 0;
+    
+    function typeNextChar() {
+      if (charIndex < originalText.length) {
+        heroTitle.textContent += originalText[charIndex];
+        charIndex++;
+        typewriterTl.call(typeNextChar, null, `+=${0.08}`);
+      }
+    }
+    
+    typewriterTl.call(typeNextChar);
+  }
+
+  // 2. Enhanced Smooth Fade & Slide for single [data-aos] elements
   const aosElements = document.querySelectorAll('[data-aos]:not(.stagger-item)');
   aosElements.forEach(el => {
     const animation = el.getAttribute('data-aos');
     const delay = el.getAttribute('data-aos-delay') / 1000 || 0;
-    const duration = el.getAttribute('data-aos-duration') / 1000 || 1.5;
+    const duration = el.getAttribute('data-aos-duration') / 1000 || 1.2;
 
     let vars = {
       opacity: 0,
       duration: duration,
       delay: delay,
-      ease: "power2.out",
+      ease: "power3.out",
       scrollTrigger: {
         trigger: el,
-        start: "top 90%",
-        end: "top 60%",
-        scrub: 1, // Smooth scrub as requested
+        start: "top 85%",
+        end: "top 55%",
+        scrub: 0.8,
         toggleActions: "play reverse play reverse"
       }
     };
 
-    if (animation === 'fade-up') vars.y = 60;
-    else if (animation === 'fade-down') vars.y = -60;
-    else if (animation === 'fade-left') vars.x = 60;
-    else if (animation === 'fade-right') vars.x = -60;
-    else if (animation === 'zoom-in') vars.scale = 0.9;
-    else if (animation === 'zoom-out') vars.scale = 1.1;
+    if (animation === 'fade-up') {
+      vars.y = 80;
+      vars.rotateX = -10;
+    } else if (animation === 'fade-down') {
+      vars.y = -80;
+      vars.rotateX = 10;
+    } else if (animation === 'fade-left') {
+      vars.x = 80;
+      vars.rotateY = 5;
+    } else if (animation === 'fade-right') {
+      vars.x = -80;
+      vars.rotateY = -5;
+    } else if (animation === 'zoom-in') {
+      vars.scale = 0.85;
+    } else if (animation === 'zoom-out') {
+      vars.scale = 1.15;
+    }
 
     gsap.from(el, vars);
   });
 
-  // 2. Staggered Reveals for Grid Containers
+  // 3. Enhanced Staggered Reveals with 3D effect
   const staggerContainers = [
     { container: '.dna-section .row', items: '.col-md-4' },
     { container: '.perf-boxes-container', items: '.col-lg-4' },
@@ -62,125 +104,250 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!trigger) return;
 
     gsap.from(trigger.querySelectorAll(group.items), {
-      y: 50,
+      y: 70,
+      x: -30,
       opacity: 0,
-      duration: 1.2,
-      stagger: 0.2,
-      ease: "power3.out",
+      rotateX: 15,
+      scale: 0.9,
+      duration: 1.4,
+      stagger: 0.18,
+      ease: "power4.out",
       scrollTrigger: {
         trigger: trigger,
-        start: "top 85%",
-        end: "bottom 80%",
-        scrub: 1,
+        start: "top 80%",
+        end: "bottom 75%",
+        scrub: 0.8,
         toggleActions: "play reverse play reverse"
       }
     });
   });
 
-  // 3. Hero Image Cross-fade Reveal (Sticky/Pinned)
+  // 4. Enhanced Hero Section Timeline
   const heroRevealSection = document.querySelector('#hero-titan');
   const heroImgs = document.querySelectorAll('.hero-reveal-img');
-  
+
   if (heroRevealSection && heroImgs.length > 0) {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: heroRevealSection,
         start: "top top",
-        end: "+=2000", // Increased scroll distance to accommodate text reveal
-        scrub: true,
+        end: "+=4500",
+        scrub: 0.3,
         pin: true,
         anticipatePin: 1
       }
     });
 
-    // 1. Text Reveal (First step of scroll)
-    tl.from('.hero-text-col', { 
-      x: -100, 
-      opacity: 0, 
-      duration: 1, 
-      ease: "power2.out" 
-    })
-    
-    // 2. Pause/Hold text for a bit
-    tl.to({}, { duration: 0.5 }) 
-
-    // 3. Animate from Img 1 to Img 2
-    tl.to('.hero-reveal-img.img-1', { opacity: 0, ease: "none", duration: 1 }, "crossfade1")
-      .to('.hero-reveal-img.img-2', { opacity: 1, ease: "none", duration: 1 }, "crossfade1")
-      
-    // 4. Animate from Img 2 to Img 3
-    tl.to('.hero-reveal-img.img-2', { opacity: 0, ease: "none", duration: 1 }, "crossfade2")
-      .to('.hero-reveal-img.img-3', { opacity: 1, ease: "none", duration: 1 }, "crossfade2");
-  }
-
-  // 4. Subtle scale reveal for section titles
-  const sectionTitles = document.querySelectorAll('.section-title h2');
-  sectionTitles.forEach(title => {
-    gsap.from(title, {
-      letterSpacing: "10px",
+    tl.from('.subtitle-tech', {
+      x: -80,
       opacity: 0,
       duration: 2,
+      ease: "power3.out"
+    });
+
+    tl.from('.titan-desc', {
+      x: -60,
+      opacity: 0,
+      duration: 1.8,
+      ease: "power3.out"
+    }, "-=0.8");
+
+    // Botão entra BEM DEPOIS, com efeito mais destacado
+    tl.from('.btn-tech', {
+      x: -60,
+      y: 20,
+      opacity: 0,
+      scale: 0.95,
+      duration: 1.2,
+      ease: "back.out(1.7)"
+    }, "+=0.5");
+
+    tl.to({}, { duration: 1.5 });
+
+    tl.to('.hero-reveal-img.img-0', { opacity: 1, ease: "power2.out", duration: 3.5 });
+
+    tl.to('.hero-reveal-img.img-0', { opacity: 0, ease: "power1.inOut", duration: 4 }, "crossfade0")
+      .to('.hero-reveal-img.img-1', { opacity: 1, ease: "power1.inOut", duration: 4 }, "crossfade0");
+
+    tl.to('.hero-reveal-img.img-1', { opacity: 0, ease: "power1.inOut", duration: 4 }, "crossfade1")
+      .to('.hero-reveal-img.img-2', { opacity: 1, ease: "power1.inOut", duration: 4 }, "crossfade1");
+
+    tl.to('.hero-reveal-img.img-2', { opacity: 0, ease: "power1.inOut", duration: 4 }, "crossfade2")
+      .to('.hero-reveal-img.img-3', { opacity: 1, ease: "power1.inOut", duration: 4.5 }, "crossfade2");
+
+    tl.to({}, { duration: 3 });
+  }
+
+  const slider = document.querySelector('.hero-reveal-container');
+  if (slider) {
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    slider.addEventListener('mousedown', (e) => {
+      isDown = true;
+      startX = e.pageX - slider.offsetLeft;
+      scrollLeft = slider.scrollLeft;
+    });
+
+    slider.addEventListener('mouseleave', () => {
+      isDown = false;
+    });
+
+    slider.addEventListener('mouseup', () => {
+      isDown = false;
+    });
+
+    slider.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - slider.offsetLeft;
+      const walk = (x - startX) * 1.5;
+      slider.scrollLeft = scrollLeft - walk;
+    });
+  }
+
+  // 5. Enhanced Section Titles with letter animation
+  const sectionTitles = document.querySelectorAll('.section-title:not(.specs-panel .section-title) h2:not(.title-no-char-split)');
+  sectionTitles.forEach(title => {
+    const text = title.textContent;
+    title.innerHTML = text.split('').map(char => `<span class="char">${char === ' ' ? '&nbsp;' : char}</span>`).join('');
+    
+    gsap.from(title.querySelectorAll('.char'), {
+      y: 50,
+      opacity: 0,
+      rotationX: -40,
+      duration: 1.5,
+      stagger: 0.03,
       ease: "power4.out",
       scrollTrigger: {
         trigger: title,
-        start: "top 90%",
-        end: "top 70%",
-        scrub: 1
+        start: "top 85%",
+        end: "top 60%",
+        scrub: 0.5
       }
     });
   });
 
-  // 5. Technical Engineering Details
-  // Draw tech lines in DNA section
+  // 6. Enhanced DNA Section - Card hover effects and tech lines
+  const techCards = document.querySelectorAll('.tech-card');
+  techCards.forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      gsap.to(card, {
+        y: -10,
+        scale: 1.02,
+        duration: 0.4,
+        ease: "power2.out"
+      });
+    });
+
+    card.addEventListener('mouseleave', () => {
+      gsap.to(card, {
+        y: 0,
+        scale: 1,
+        duration: 0.4,
+        ease: "power2.out"
+      });
+    });
+  });
+
   const techLines = document.querySelectorAll('.tech-line');
   techLines.forEach(line => {
-    gsap.fromTo(line, 
+    gsap.fromTo(line,
       { width: "0%" },
       {
         width: "100%",
-        ease: "power2.out",
+        ease: "power3.out",
+        duration: 1.2,
         scrollTrigger: {
           trigger: line.closest('.tech-card'),
-          start: "top 80%",
-          end: "bottom 80%",
-          scrub: 1
+          start: "top 75%",
+          end: "bottom 70%",
+          scrub: 0.5
         }
       }
     );
   });
 
-  // Pop hotspots in Performance section
+  // 7. Enhanced Performance Section
   const hotspots = document.querySelectorAll('.perf-hotspot');
-  if(hotspots.length > 0) {
+  if (hotspots.length > 0) {
     gsap.from(hotspots, {
       scale: 0,
       opacity: 0,
-      stagger: 0.3,
-      ease: "back.out(1.7)",
+      y: 30,
+      stagger: 0.25,
+      ease: "back.out(2.5)",
+      duration: 1,
       scrollTrigger: {
         trigger: ".performance-scanner",
-        start: "top 75%",
-        end: "top 30%",
-        scrub: 1
+        start: "top 70%",
+        toggleActions: "play none none none"
       }
     });
   }
 
-  // Dynamic Border Animation for Performance Image
   const perfBorderTl = gsap.timeline({
     scrollTrigger: {
       trigger: ".perf-featured-container",
-      start: "top 90%",
-      end: "top 20%",
-      scrub: 1
+      start: "top 85%",
+      end: "top 15%",
+      scrub: 0.5
     }
   });
 
   perfBorderTl
-    .to(".pt-top", { width: "100%", ease: "none" })
-    .to(".pt-right", { height: "100%", ease: "none" })
-    .to(".pt-bottom", { width: "100%", ease: "none" })
-    .to(".pt-left", { height: "100%", ease: "none" });
+    .to(".pt-top", { width: "100%", ease: "power2.out" })
+    .to(".pt-right", { height: "100%", ease: "power2.out" })
+    .to(".pt-bottom", { width: "100%", ease: "power2.out" })
+    .to(".pt-left", { height: "100%", ease: "power2.out" });
+
+  // Enhanced Scan Line effect
+  const scanLine = document.querySelector('.scan-line');
+  if (scanLine) {
+    gsap.to(scanLine, {
+      y: "100%",
+      repeat: -1,
+      yoyo: true,
+      duration: 3,
+      ease: "power2.inOut"
+    });
+  }
+
+
+  // 9. FAQ Accordion Enhanced
+  const faqItems = document.querySelectorAll('.accordion-item');
+  faqItems.forEach(item => {
+    gsap.from(item, {
+      y: 40,
+      opacity: 0,
+      duration: 1,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: item,
+        start: "top 90%",
+        end: "top 60%",
+        scrub: 0.5
+      }
+    });
+  });
+
+  // 10. Form Section - Floating Input Effect
+  const formInputs = document.querySelectorAll('.tech-form input, .tech-form textarea');
+  formInputs.forEach(input => {
+    gsap.from(input, {
+      y: 30,
+      opacity: 0,
+      duration: 1,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: input.closest('form'),
+        start: "top 85%",
+        end: "top 60%",
+        scrub: 0.5
+      }
+    });
+  });
 
   // Initialize PureCounter
   new PureCounter();
@@ -200,11 +367,67 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  const specsPanel = document.querySelector('.specs-panel');
+  const specsPanelToggle = document.querySelector('.specs-panel-toggle');
+  const specsMobileMedia = window.matchMedia('(max-width: 991px)');
+
+  if (specsPanel && specsPanelToggle) {
+    const closeSpecsPanel = () => {
+      specsPanel.classList.remove('is-open');
+      specsPanelToggle.setAttribute('aria-expanded', 'false');
+    };
+
+    const syncSpecsPanelState = () => {
+      if (specsMobileMedia.matches) {
+        closeSpecsPanel();
+      } else {
+        specsPanel.classList.remove('is-open');
+        specsPanelToggle.setAttribute('aria-expanded', 'true');
+      }
+    };
+
+    specsPanelToggle.addEventListener('click', (event) => {
+      if (!specsMobileMedia.matches) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      const isOpen = specsPanel.classList.toggle('is-open');
+      specsPanelToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!specsMobileMedia.matches) return;
+      if (!specsPanel.classList.contains('is-open')) return;
+      if (specsPanel.contains(event.target)) return;
+
+      closeSpecsPanel();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && specsMobileMedia.matches) {
+        closeSpecsPanel();
+      }
+    });
+
+    if (typeof specsMobileMedia.addEventListener === 'function') {
+      specsMobileMedia.addEventListener('change', syncSpecsPanelState);
+    } else if (typeof specsMobileMedia.addListener === 'function') {
+      specsMobileMedia.addListener(syncSpecsPanelState);
+    }
+
+    syncSpecsPanelState();
+  }
+
   // Initialize Swiper for Personalization Section
   const personalizationSwiper = new Swiper('.personalizationSwiper', {
     grabCursor: true,
     speed: 1000,
-    mousewheel: false, // Controlled manually via window wheel event
+    loop: true,
+    autoplay: {
+      delay: 4000,
+      disableOnInteraction: false
+    },
     pagination: {
       el: '.personalization-progress',
       type: 'progressbar',
@@ -214,42 +437,27 @@ document.addEventListener('DOMContentLoaded', () => {
     allowTouchMove: true,
   });
 
-  // Locked Scroll Logic: Intercept global wheel to advance slides
-  let isTransitioning = false;
-  const pSection = document.getElementById('personalization');
-
-  window.addEventListener('wheel', (e) => {
-    if (!pSection) return;
-
-    const rect = pSection.getBoundingClientRect();
-    const viewHeight = window.innerHeight;
-    
-    // Check if the section is largely visible in the viewport
-    const sectionTopInView = rect.top >= -100 && rect.top <= 100;
-    
-    if (sectionTopInView) {
-      // If scrolling down and not at the last slide
-      if (e.deltaY > 0 && !personalizationSwiper.isEnd) {
-        if (!isTransitioning) {
-          isTransitioning = true;
-          personalizationSwiper.slideNext();
-          setTimeout(() => { isTransitioning = false; }, 1000);
+  // Sync custom personalization bullets (dots)
+  const personalizationBullets = document.querySelectorAll('.personalization-bullets .bullet');
+  if (personalizationBullets.length > 0) {
+    personalizationSwiper.on('slideChange', () => {
+      const activeIndex = personalizationSwiper.realIndex;
+      personalizationBullets.forEach((bullet, index) => {
+        if (index === activeIndex) {
+          bullet.classList.add('active');
+        } else {
+          bullet.classList.remove('active');
         }
-        e.preventDefault();
-        return false;
-      } 
-      // If scrolling up and not at the first slide
-      else if (e.deltaY < 0 && !personalizationSwiper.isBeginning) {
-        if (!isTransitioning) {
-          isTransitioning = true;
-          personalizationSwiper.slidePrev();
-          setTimeout(() => { isTransitioning = false; }, 1000);
-        }
-        e.preventDefault();
-        return false;
-      }
-    }
-  }, { passive: false });
+      });
+    });
+
+    personalizationBullets.forEach(bullet => {
+      bullet.addEventListener('click', () => {
+        const index = parseInt(bullet.getAttribute('data-index'));
+        personalizationSwiper.slideToLoop(index);
+      });
+    });
+  }
 
   // Initialize Swiper for Social Section (Effect Cards)
   new Swiper('.social-swiper', {
@@ -360,7 +568,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-
   // Dynamic year for footer legal text
   const currentYear = document.getElementById('current-year');
   if (currentYear) {
@@ -388,6 +595,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const formMessage = document.getElementById('formMessage');
 
   if (titanForm) {
+    const recaptchaInput = document.getElementById('titanRecaptcha');
+
+    const getRecaptchaToken = async () => {
+      if (typeof grecaptcha === 'undefined' || !recaptchaInput) {
+        return '';
+      }
+
+      try {
+        await new Promise(resolve => grecaptcha.ready(resolve));
+        return await grecaptcha.execute('6LfEIoYqAAAAAH-P0jb0mVzWDm4bkbmgXHpk7jsL', { action: 'titan_cabin_lead' });
+      } catch (error) {
+        console.warn('reCAPTCHA indisponivel:', error);
+        return '';
+      }
+    };
+
     // Clear message when user starts typing
     titanForm.querySelectorAll('input, textarea').forEach(input => {
       input.addEventListener('input', () => {
@@ -416,6 +639,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       document.getElementById('hiddenOptionals').value = selectedOptionals.join(', ') || 'Nenhum selecionado';
 
+      if (recaptchaInput) {
+        recaptchaInput.value = await getRecaptchaToken();
+      }
+
       const formData = new FormData(this);
 
       try {
@@ -429,12 +656,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const result = await response.json();
 
-        if (result.success) {
+        if (response.ok && result.success) {
           formMessage.innerHTML = '<div class="alert alert-success">Solicitação enviada com sucesso. Nossa equipe técnica entrará em contato em breve.</div>';
           titanForm.reset();
           // Clear selections
           document.querySelectorAll('input[name="engine_selection"]').forEach(r => r.checked = false);
           document.querySelectorAll('.options-panel .chalk-checkbox input').forEach(c => c.checked = false);
+          if (recaptchaInput) {
+            recaptchaInput.value = '';
+          }
         } else {
           formMessage.innerHTML = `<div class="alert alert-danger">ERRO NO PROCESSAMENTO: ${result.error || 'Tente novamente.'}</div>`;
         }
@@ -493,10 +723,10 @@ document.addEventListener('DOMContentLoaded', () => {
       // Show message
       if (langMsg) {
         langMsg.classList.add('show');
-        
+
         // Reset timeout if already running
         clearTimeout(langTimeout);
-        
+
         // Hide message after 3 seconds
         langTimeout = setTimeout(() => {
           langMsg.classList.remove('show');

@@ -1,0 +1,29 @@
+<Files "cachebuster.js">
+    FileETag None
+    <IfModule mod_headers.c>
+        Header unset ETag
+        Header set Cache-Control "max-age=0, no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "Wed, 11 Jan 1984 05:00:00 GMT"
+    </IfModule>
+</Files>
+
+# Regras de cache para arquivos CSS e JS
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # Arquivos CSS e JS - cache curto para permitir atualizações rápidas
+    ExpiresByType text/css "access plus 1 hour"
+    ExpiresByType application/javascript "access plus 1 hour"
+    ExpiresByType text/javascript "access plus 1 hour"
+</IfModule>
+
+# Headers de cache para CSS/JS
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=3600, must-revalidate"
+    </FilesMatch>
+</IfModule>
+
+# Desativar ETag para todos os arquivos
+FileETag None

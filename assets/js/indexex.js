@@ -197,23 +197,206 @@ if (iconLink2) {
 
 
 // Para cada produto, ele detecta o título (.clickable) e o link da lupa (.preview-link) e gera a galeria.
+document.querySelectorAll(".portfolio-info").forEach(info => {
+    const clickable = info.querySelector(".clickable");
+    const previewLink = info.querySelector(".preview-link");
 
-    document.querySelectorAll(".portfolio-info").forEach(info => {
-        const clickable = info.querySelector(".clickable");
-        const previewLink = info.querySelector(".preview-link");
+    if (clickable && previewLink) {
+        clickable.addEventListener("click", () => previewLink.click());
+    }
+});
 
-        if (clickable && previewLink) {
-            clickable.addEventListener("click", () => previewLink.click());
-        }
+/*--------------------------------------------------------------
+# Features Section Video & Carousel Logic
+--------------------------------------------------------------*/
+
+// 1. YouTube API Player Integration for Tab 1
+if (!window.YT) {
+  var tag = document.createElement('script');
+  tag.src = "https://www.youtube.com/iframe_api";
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+}
+
+var ytPlayerTab1;
+window.onYouTubeIframeAPIReady = function() {
+  ytPlayerTab1 = new YT.Player('yt-player-tab1', {
+    events: {
+      'onReady': onYtPlayerReady,
+      'onStateChange': onYtPlayerStateChange
+    }
+  });
+};
+
+function onYtPlayerReady(event) {
+  // Ensure background video is muted and plays automatically
+  event.target.mute();
+  event.target.playVideo();
+  
+  // Set up volume slider listener
+  const volumeSlider = document.getElementById('yt-volume-slider-tab1');
+  if (volumeSlider) {
+    volumeSlider.value = 0; // Starts muted (0%)
+    volumeSlider.addEventListener('input', function() {
+      const vol = parseInt(this.value, 10);
+      event.target.setVolume(vol);
+      if (vol > 0) {
+        event.target.unMute();
+        updateYtVolumeIcon(vol);
+      } else {
+        event.target.mute();
+        updateYtVolumeIcon(0);
+      }
     });
+  }
+}
 
+function onYtPlayerStateChange(event) {
+  // Keep the background video looping seamlessly
+  if (event.data === YT.PlayerState.ENDED) {
+    event.target.playVideo();
+  }
+}
 
-
-
+// Toggle YouTube video Play/Pause state and reveal/hide volume control
+window.toggleYtPlay = function() {
+  if (!ytPlayerTab1) return;
+  const state = ytPlayerTab1.getPlayerState();
+  const playIndicator = document.getElementById('yt-play-btn-tab1');
+  const volumeControl = document.getElementById('yt-volume-box-tab1');
+  
+  if (state === YT.PlayerState.PLAYING) {
+    ytPlayerTab1.pauseVideo();
+    if (playIndicator) playIndicator.classList.add('visible');
+    if (volumeControl) volumeControl.classList.add('visible');
+  } else {
+    ytPlayerTab1.playVideo();
+    if (playIndicator) playIndicator.classList.remove('visible');
     
+    // Automatically unmute to a default comfortable volume if user plays it manually
+    if (ytPlayerTab1.isMuted()) {
+      ytPlayerTab1.unMute();
+      ytPlayerTab1.setVolume(30);
+      const volumeSlider = document.getElementById('yt-volume-slider-tab1');
+      if (volumeSlider) volumeSlider.value = 30;
+      updateYtVolumeIcon(30);
+    }
+    if (volumeControl) volumeControl.classList.add('visible');
+  }
+};
 
+// Toggle YouTube mute state manually
+window.toggleYtMute = function() {
+  if (!ytPlayerTab1) return;
+  const volumeIconElement = document.getElementById('yt-volume-icon-tab1');
+  const volumeSlider = document.getElementById('yt-volume-slider-tab1');
   
+  if (ytPlayerTab1.isMuted()) {
+    ytPlayerTab1.unMute();
+    ytPlayerTab1.setVolume(30);
+    if (volumeSlider) volumeSlider.value = 30;
+    updateYtVolumeIcon(30);
+  } else {
+    ytPlayerTab1.mute();
+    if (volumeSlider) volumeSlider.value = 0;
+    updateYtVolumeIcon(0);
+  }
+};
+
+function updateYtVolumeIcon(vol) {
+  const iconSpan = document.getElementById('yt-volume-icon-tab1');
+  if (!iconSpan) return;
+  if (vol === 0) {
+    iconSpan.innerHTML = '<i class="bi bi-volume-mute-fill"></i>';
+  } else if (vol < 50) {
+    iconSpan.innerHTML = '<i class="bi bi-volume-down-fill"></i>';
+  } else {
+    iconSpan.innerHTML = '<i class="bi bi-volume-up-fill"></i>';
+  }
+}
+
+
+// 2. Local Video Carousel for Tab 3
+var currentLocalVideoIndex = 0;
+var localVideoSources = [
+  'assets/videos/mp4-01.mp4',
+  'assets/videos/mp4-02.mp4'
+];
+
+window.toggleLocalVideoPlay = function() {
+  const video = document.getElementById('local-carousel-video');
+  const playBtn = document.getElementById('local-video-play-btn');
+  if (!video) return;
   
-       
+  if (video.paused) {
+    video.play();
+    if (playBtn) playBtn.style.display = 'none';
+  } else {
+    video.pause();
+    if (playBtn) playBtn.style.display = 'flex';
+  }
+};
+
+window.switchLocalVideo = function() {
+  const video = document.getElementById('local-carousel-video');
+  const playBtn = document.getElementById('local-video-play-btn');
+  if (!video) return;
   
+  currentLocalVideoIndex = (currentLocalVideoIndex + 1) % localVideoSources.length;
+  video.src = localVideoSources[currentLocalVideoIndex];
+  video.load();
   
+  // Keep it paused and show play overlay when source switches
+  video.pause();
+  if (playBtn) playBtn.style.display = 'flex';
+};
+
+
+// 3. Pause inactive tab videos when tab selection changes
+document.addEventListener("DOMContentLoaded", function() {
+  const tabs = document.querySelectorAll('a[data-bs-toggle="tab"], a[data-toggle="tab"]');
+  
+  function handleTabChange(e) {
+    const targetHref = e.target.getAttribute('href');
+    
+    // Pause Tab 1 YT video if leaving Tab 1
+    if (targetHref !== '#tab-1' && ytPlayerTab1) {
+      try {
+        ytPlayerTab1.pauseVideo();
+        const playIndicator = document.getElementById('yt-play-btn-tab1');
+        if (playIndicator) playIndicator.classList.add('visible');
+      } catch (err) {
+        console.log("Error pausing YT video: ", err);
+      }
+    }
+    
+    // Pause Tab 3 Local video if leaving Tab 3
+    if (targetHref !== '#tab-3') {
+      const localVid = document.getElementById('local-carousel-video');
+      const localPlayBtn = document.getElementById('local-video-play-btn');
+      if (localVid) {
+        localVid.pause();
+        if (localPlayBtn) localPlayBtn.style.display = 'flex';
+      }
+    }
+    
+    // Resume Tab 1 YT video if entering Tab 1
+    if (targetHref === '#tab-1' && ytPlayerTab1) {
+      try {
+        ytPlayerTab1.playVideo();
+        const playIndicator = document.getElementById('yt-play-btn-tab1');
+        if (playIndicator) playIndicator.classList.remove('visible');
+      } catch (err) {
+        console.log("Error playing YT video: ", err);
+      }
+    }
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('shown.bs.tab', handleTabChange);
+    // Legacy jQuery event hooks if needed
+    if (window.jQuery) {
+      $(tab).on('shown.bs.tab', handleTabChange);
+    }
+  });
+});

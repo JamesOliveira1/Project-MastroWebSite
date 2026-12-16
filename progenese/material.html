@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <!--Codificação de caracteres e estrutura-->
   <meta charset="utf-8">
@@ -18,7 +19,7 @@
   <meta name="description" content="Material de apoio: documentos disponíveis para download.">
 
   <!-- Tags para melhorar compartilhamento em redes sociais -->
-  <meta property="og:title" content="Material de Apoio - Downloads">  
+  <meta property="og:title" content="Material de Apoio - Downloads">
   <meta name="robots" content="noindex, nofollow">
   <meta property="og:description" content="Documentos e materiais para download.">
   <meta property="og:image" content="https://mastrodascia.com.br/assets/img/logo.png">
@@ -29,8 +30,9 @@
   <link href="../assets/img/favicon.png" rel="icon" type="image/png">
   <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
-      <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
     rel="stylesheet">
 
   <!-- Vendor CSS Files -->
@@ -42,19 +44,21 @@
   <link href="../assets/vendor/remixicon/remixicon.css" rel="stylesheet">
   <link href="../assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
-   <!-- Template Main CSS File -->
+    <!-- Versionamento do arquivo CSS/JS para controle de cache -->
+  <script src="../assets/cachebuster.js"></script>
+
+  <!-- Template Main CSS File -->
   <link href="../assets/css/style.css" rel="stylesheet">
   <link href="./page/estaleiro.css" rel="stylesheet">
 
-   <!-- Versionamento do arquivo CSS/JS para controle de cache -->
-  <script src="../assets/cachebuster.js"></script>
+
 
 </head>
 
 <body class="material-page">
-    <progenese-header></progenese-header>
+  <progenese-header></progenese-header>
 
-    <main id="main" style="background-color: #f0f0f0;">
+  <main id="main" style="background-color: #f0f0f0;">
     <section class="breadcrumbs">
       <div class="container">
         <div class="d-flex justify-content-between align-items-center">
@@ -67,86 +71,356 @@
       </div>
     </section>
     <!-- Cabeçalho padronizado da página (centralizado via container) -->
-    <section class="page-header shipyard-management" >
+    <section class="page-header shipyard-management">
       <div class="container">
         <div class="section-title titleconsulta">
           <div class="page-title-standard d-flex justify-content-between align-items-start">
             <div class="title-block text-start">
               <h2>Material de apoio</h2>
-              <p class="pmenos">Documentos disponíveis para download</p>
+              <p class="pmenos">Material disponível para download</p>
             </div>
           </div>
         </div>
       </div>
       <div class="container">
         <div class="documents-container">
-        <ul class="documents-list">
-            <li>
-                <a href="../assets/contents/85cc.pdf" download id="botaodocumentlist" role="button">
+          <!-- Dropdown para Folders/Catálogos -->
+          <details class="folders-dropdown">
+            <summary class="folders-dropdown-trigger">
+              <span><i class="bi bi-folder-fill me-2"></i> Folders / Catálogos (PDF)</span>
+              <i class="bi bi-chevron-down toggle-icon"></i>
+            </summary>
+            <div class="folders-dropdown-content">
+              <ul class="documents-list mb-0">
+                <li>
+                  <a href="../assets/contents/85cc.pdf" download id="botaodocumentlist" role="button">
                     8.5cc folder (PDF)
-                </a>
-                <a href="../assets/contents/85cc_compressed.pdf" download class="botaocompactado" role="button">
+                  </a>
+                  <a href="../assets/contents/85cc_compressed.pdf" download class="botaocompactado" role="button">
                     Compactado
-                </a>
-            </li>
-            <li>
-                <a href="../assets/contents/85xs.pdf" download id="botaodocumentlist" role="button">
+                  </a>
+                </li>
+                <li>
+                  <a href="../assets/contents/85xs.pdf" download id="botaodocumentlist" role="button">
                     8.5xs folder (PDF)
-                </a>
-                <a href="../assets/contents/85xs_compressed.pdf" download class="botaocompactado" role="button">
+                  </a>
+                  <a href="../assets/contents/85xs_compressed.pdf" download class="botaocompactado" role="button">
                     Compactado
-                </a>
-            </li>
-            <li>
-                <a href="../assets/contents/8cc.pdf" download id="botaodocumentlist" role="button">
+                  </a>
+                </li>
+                <li>
+                  <a href="../assets/contents/8cc.pdf" download id="botaodocumentlist" role="button">
                     8cc folder (PDF)
-                </a>
-                <a href="../assets/contents/8cc_compressed.pdf" download class="botaocompactado" role="button">
+                  </a>
+                  <a href="../assets/contents/8cc_compressed.pdf" download class="botaocompactado" role="button">
                     Compactado
-                </a>
-            </li>
-            <li>
-                <a href="../assets/contents/titancc.pdf" download id="botaodocumentlist" role="button">
+                  </a>
+                </li>
+                <li>
+                  <a href="../assets/contents/titancc.pdf" download id="botaodocumentlist" role="button">
                     Titan folder (PDF)
-                </a>
-                <a href="../assets/contents/titancc_compressed.pdf" download class="botaocompactado" role="button">
+                  </a>
+                  <a href="../assets/contents/titancc_compressed.pdf" download class="botaocompactado" role="button">
                     Compactado
-                </a>
-            </li>
-            <li>
-                <a href="../assets/contents/commuter.pdf" download id="botaodocumentlist" role="button">
+                  </a>
+                </li>
+                <li>
+                  <a href="../assets/contents/commuter.pdf" download id="botaodocumentlist" role="button">
                     Commuter folder (PDF)
-                </a>
-                <a href="../assets/contents/commuter_compressed.pdf" download class="botaocompactado" role="button">
+                  </a>
+                  <a href="../assets/contents/commuter_compressed.pdf" download class="botaocompactado" role="button">
                     Compactado
-                </a>
-            </li>
-            <li>
-                <a href="../assets/img/logo.svg" download id="botaodocumentlist" role="button">
-                    Logo da Mastro (SVG)
-                </a>
-            </li>
-        </ul>
-        <!-- Decorações nos cantos da caixa central -->
-        <div class="decoration1">
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- Seção de LINKS Úteis -->
+          <div class="images-section-title">Links Úteis</div>
+          <div class="image-grid">
+            <div class="image-card-col">
+              <div class="image-preview-card">
+                <div class="image-preview-wrapper">
+                  <img src="../titan-cabin/img/Hero parte 3.png" alt="Hero Titan Cabin">
+                </div>
+                <div class="image-card-info">
+                  <div class="image-card-title">Landing Page Titan Cabin</div>
+                  <div class="image-card-actions">
+                    <button id="copiar-link-titan" class="w-100 text-center" style="background: var(--azul-background); border: 0; padding: 10px 24px; color: var(--azul-escuro); transition: 0.4s; border-radius: 4px; text-decoration: none; font-weight: 500;">
+                      Copiar Link
+                    </button>
+                     <a href="../titan-cabin/index.php" target="_blank" id="botaodocumentlist" role="button" class="w-100 text-center">
+                      Acessar Página
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Seção de Imagens e Logotipos -->
+          <div class="images-section-title">Imagens e Logotipos</div>
+
+          <div class="image-grid">
+            <!-- 1. Logo SVG Original -->
+            <div class="image-card-col">
+              <div class="image-preview-card">
+                <div class="image-preview-wrapper">
+                  <img src="../assets/contents/logosvg.svg" alt="Logo Mastro SVG Original">
+                </div>
+                <div class="image-card-info">
+                  <div class="image-card-title">Logo Mastro Original (SVG)</div>
+                  <div class="image-card-actions">
+                    <a href="../assets/contents/logosvg.svg" download id="botaodocumentlist" role="button"
+                      class="w-100 text-center">
+                      Download SVG
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Logo SVG Reduzido -->
+            <div class="image-card-col">
+              <div class="image-preview-card">
+                <div class="image-preview-wrapper">
+                  <img src="../assets/contents/logosvg reduzido.svg" alt="Logo Mastro SVG Reduzido">
+                </div>
+                <div class="image-card-info">
+                  <div class="image-card-title">Logo Mastro Reduzido (SVG)</div>
+                  <div class="image-card-actions">
+                    <a href="../assets/contents/logosvg reduzido.svg" download id="botaodocumentlist" role="button"
+                      class="w-100 text-center">
+                      Download SVG
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Logo Vetorial M (SVG) -->
+            <div class="image-card-col">
+              <div class="image-preview-card">
+                <div class="image-preview-wrapper">
+                  <img src="../assets/contents/M svg.svg" alt="Logo Vetorial M (SVG)">
+                </div>
+                <div class="image-card-info">
+                  <div class="image-card-title">Símbolo M Vetorial (SVG)</div>
+                  <div class="image-card-actions">
+                    <a href="../assets/contents/M svg.svg" download id="botaodocumentlist" role="button"
+                      class="w-100 text-center">
+                      Download SVG
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Logo Azul Original (PNG) -->
+            <div class="image-card-col">
+              <div class="image-preview-card">
+                <div class="image-preview-wrapper">
+                  <img src="../assets/contents/logo azul original.png" alt="Logo Azul Original">
+                </div>
+                <div class="image-card-info">
+                  <div class="image-card-title">Logo Azul Original (PNG)</div>
+                  <div class="image-card-actions">
+                    <a href="../assets/contents/logo azul original.png" download id="botaodocumentlist" role="button"
+                      class="w-100 text-center">
+                      Download PNG
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Logo Azul Reduzido (PNG) -->
+            <div class="image-card-col">
+              <div class="image-preview-card">
+                <div class="image-preview-wrapper">
+                  <img src="../assets/contents/logo azul reduzido.png" alt="Logo Azul Reduzido">
+                </div>
+                <div class="image-card-info">
+                  <div class="image-card-title">Logo Azul Reduzido (PNG)</div>
+                  <div class="image-card-actions">
+                    <a href="../assets/contents/logo azul reduzido.png" download id="botaodocumentlist" role="button"
+                      class="w-100 text-center">
+                      Download PNG
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. Logo Branco Reduzido (PNG) -->
+            <div class="image-card-col">
+              <div class="image-preview-card">
+                <div class="image-preview-wrapper">
+                  <img src="../assets/contents/logo branco reduzido.png" alt="Logo Branco Reduzido">
+                </div>
+                <div class="image-card-info">
+                  <div class="image-card-title">Logo Branco Reduzido (PNG)</div>
+                  <div class="image-card-actions">
+                    <a href="../assets/contents/logo branco reduzido.png" download id="botaodocumentlist" role="button"
+                      class="w-100 text-center">
+                      Download PNG
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7. Logo Preto Reduzido (PNG) -->
+            <div class="image-card-col">
+              <div class="image-preview-card">
+                <div class="image-preview-wrapper">
+                  <img src="../assets/contents/logo preto reduzido.png" alt="Logo Preto Reduzido">
+                </div>
+                <div class="image-card-info">
+                  <div class="image-card-title">Logo Preto Reduzido (PNG)</div>
+                  <div class="image-card-actions">
+                    <a href="../assets/contents/logo preto reduzido.png" download id="botaodocumentlist" role="button"
+                      class="w-100 text-center">
+                      Download PNG
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 8. Símbolo M Azul (PNG) -->
+            <div class="image-card-col">
+              <div class="image-preview-card">
+                <div class="image-preview-wrapper">
+                  <img src="../assets/contents/M azul.png" alt="Símbolo M Azul">
+                </div>
+                <div class="image-card-info">
+                  <div class="image-card-title">Símbolo M Azul (PNG)</div>
+                  <div class="image-card-actions">
+                    <a href="../assets/contents/M azul.png" download id="botaodocumentlist" role="button"
+                      class="w-100 text-center">
+                      Download PNG
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 9. Símbolo M Branco (PNG) -->
+            <div class="image-card-col">
+              <div class="image-preview-card">
+                <div class="image-preview-wrapper">
+                  <img src="../assets/contents/M branco.png" alt="Símbolo M Branco">
+                </div>
+                <div class="image-card-info">
+                  <div class="image-card-title">Símbolo M Branco (PNG)</div>
+                  <div class="image-card-actions">
+                    <a href="../assets/contents/M branco.png" download id="botaodocumentlist" role="button"
+                      class="w-100 text-center">
+                      Download PNG
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 10. Símbolo M Preto (PNG) -->
+            <div class="image-card-col">
+              <div class="image-preview-card">
+                <div class="image-preview-wrapper">
+                  <img src="../assets/contents/M preto.png" alt="Símbolo M Preto">
+                </div>
+                <div class="image-card-info">
+                  <div class="image-card-title">Símbolo M Preto (PNG)</div>
+                  <div class="image-card-actions">
+                    <a href="../assets/contents/M preto.png" download id="botaodocumentlist" role="button"
+                      class="w-100 text-center">
+                      Download PNG
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 11. Logo Documento Vetor (PDF) -->
+            <div class="image-card-col">
+              <div class="image-preview-card">
+                <div class="image-preview-wrapper" style="background-image: none; background-color: #fff1f2;">
+                  <i class="bi bi-file-earmark-pdf" style="font-size: 3.5rem; color: #e11d48;"></i>
+                </div>
+                <div class="image-card-info">
+                  <div class="image-card-title">Logo em Vetor (PDF)</div>
+                  <div class="image-card-actions">
+                    <a href="../assets/contents/logo pdf.pdf" download id="botaodocumentlist" role="button"
+                      class="w-100 text-center" style="background: #fda4af; color: #9f1239;">
+                      Download PDF
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decorações nos cantos da caixa central -->
+          <div class="decoration1">
             <img src="./page/decoration-close1.svg" alt="Decoration Icon" class="decoration-icon icon1">
             <img src="./page/decoration-close1.svg" alt="Decoration Icon" class="decoration-icon icon2">
             <img src="./page/decoration-close1.svg" alt="Decoration Icon" class="decoration-icon icon3">
             <img src="./page/decoration-close1.svg" alt="Decoration Icon" class="decoration-icon icon4">
-        </div>
-        <div class="decoration2">
+          </div>
+          <div class="decoration2">
             <img src="./page/decoration-close2.svg" alt="Decoration Icon" class="decoration-icon icon1">
             <img src="./page/decoration-close2.svg" alt="Decoration Icon" class="decoration-icon icon2">
             <img src="./page/decoration-close2.svg" alt="Decoration Icon" class="decoration-icon icon3">
             <img src="./page/decoration-close2.svg" alt="Decoration Icon" class="decoration-icon icon4">
-        </div>
+          </div>
         </div>
       </div>
     </section>
-    </main>
-        <progenese-footer></progenese-footer> 
-        <!-- Componentes dinâmicos de header/footer -->
+  </main>
+  <progenese-footer></progenese-footer>
+  <!-- Vendor JS Files -->
+  <script src="../assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="../assets/vendor/aos/aos.js"></script>
+  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/vendor/glightbox/js/glightbox.js"></script>
+  <script src="../assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="../assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="../assets/vendor/php-email-form/validate.js"></script>
+
+  <!-- JS individual assets Files -->
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/page/site-layout.js"></script>
+
+  <!-- Componentes dinâmicos de header/footer -->
   <script src="./page/progenese-layout.js"></script>
   <script src="./javascript/login.js" defer></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const btnCopiar = document.getElementById('copiar-link-titan');
+      if (btnCopiar) {
+        btnCopiar.addEventListener('click', async function() {
+          const link = 'https://mastrodascia.com.br/titan-cabin/index.php';
+          try {
+            await navigator.clipboard.writeText(link);
+            const textoOriginal = btnCopiar.textContent;
+            btnCopiar.textContent = 'Link Copiado!';
+            btnCopiar.style.background = '#2e8b57';
+            btnCopiar.style.color = '#fff';
+            setTimeout(function() {
+              btnCopiar.textContent = textoOriginal;
+              btnCopiar.style.background = 'var(--azul-background)';
+              btnCopiar.style.color = 'var(--azul-escuro)';
+            }, 2000);
+          } catch (err) {
+            alert('Não foi possível copiar o link');
+          }
+        });
+      }
+    });
+  </script>
 </body>
+
 </html>

@@ -4,22 +4,55 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <!-- Codificação de caracteres e estrutura -->
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Titan Cabin - Mastro D'Ascia Náutica</title>
-  <meta name="description" content="Engenharia naval de alta performance traduzida em embarcações exclusivas e personalizadas. Descubra a Titan Cabin.">
-  
+
+  <!-- Meta tag de idioma -->
+  <meta http-equiv="Content-Language" content="pt-BR">
+
+  <!-- Tag para motores de busca -->
+  <meta name="robots" content="index, follow">
+
+  <!-- Informações do autor -->
+  <meta name="author" content="Mastro D'Ascia Náutica">
+
+  <!-- Icone de favorito para usabilidade -->
   <link href="../assets/img/favicon.png" rel="icon" type="image/png">
+  <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Título da página -->
+  <title>Titan Cabin - Mastro D'Ascia Náutica | Alta Performance</title>
+
+  <!-- Descrição da página -->
+  <meta name="description" content="Descubra a Titan Cabin, lancha de alta performance da Mastro D'Ascia Náutica. Engenharia naval premium, personalização exclusiva e desempenho para navegação de qualidade.">
+
+  <!-- Metakeywords - Keywords curtas e Long-tail keywords -->
+  <meta name="keywords" content="titan cabin, mastro d'ascia, lancha de alta performance, catamarã pesca, barco personalizado, lancha de pesca, lancha para família">
+
+  <!-- Tags para melhorar compartilhamento em redes sociais -->
+  <meta property="og:title" content="Titan Cabin - Mastro D'Ascia Náutica | Lancha de Alta Performance">
+  <meta property="og:description" content="Engenharia naval premium transformada em embarcações exclusivas e personalizadas. Conheça a Titan Cabin e sua performance bruta.">
+  <meta property="og:image" content="https://mastrodascia.com.br/titan-cabin/img/foto%20(5).jpeg">
+  <meta property="og:url" content="https://mastrodascia.com.br/titan-cabin/">
+  <meta property="og:type" content="website">
+
+  <!-- Identificar o link com a versão principal -->
+  <link rel="canonical" href="https://mastrodascia.com.br/titan-cabin/">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Inter:wght@300;400;600;800&family=Space Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="../assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Cachebuster - Força atualização de arquivos -->
+  <script src="../assets/cachebuster.js"></script>
+  <script src="https://www.google.com/recaptcha/api.js?render=6LfEIoYqAAAAAH-P0jb0mVzWDm4bkbmgXHpk7jsL"></script>
 
   <!-- Main CSS -->
   <link href="titan-style.css" rel="stylesheet">
@@ -34,7 +67,8 @@
       <!-- Header moved inside to stay visible during pin -->
       <header class="titan-header">
         <div class="container d-flex align-items-center justify-content-between">
-          <a href="../index.html" class="logo"><img src="../assets/img/logo branco 2.png" alt="Mastro D'Ascia"></a> --- Site em desenvolvimento, imagens genéricas ilustrativas
+          <a href="../index.html" class="logo"><img src="../assets/img/logo branco 2.png" alt="Mastro D'Ascia"></a> 
+          <!--
           <div class="lang-selector-wrapper">
             <div class="lang-selector">
               <img src="../assets/img/icons/flagbr.png" alt="Português" class="lang-flag active" data-lang="pt">
@@ -43,6 +77,7 @@
             </div>
             <div class="lang-message">Tradução será implementada após revisão final do texto</div>
           </div>
+          -->
         </div>
       </header>
       
@@ -51,15 +86,22 @@
           <div class="col-lg-6 hero-text-col">
             <div class="subtitle-tech"><span>PROJETO #TC-001</span> // ENGENHARIA NAVAL</div>
             <h1 class="titan-title">TITAN CABIN</h1>
-            <p class="titan-desc">Engenharia naval de alta performance traduzida em embarcações exclusivas e personalizadas.</p>
-            <a href="#dna" class="btn-tech scrollto">EXPLORAR O PROJETO <i class="bi bi-arrow-down-right"></i></a>
+            <p class="titan-desc hero-copy-desktop">Engenharia naval de alta performance traduzida em embarcações exclusivas e personalizadas.</p>
+            <a href="#dna" class="btn-tech scrollto hero-copy-desktop">EXPLORAR O PROJETO <i class="bi bi-arrow-down-right"></i></a>
           </div>
           <div class="col-lg-6 hero-media-col">
             <div class="hero-reveal-container">
-              <img src="img/titan_blueprint_hero_1776873403383.png" alt="Titan Blueprint" class="img-fluid hero-reveal-img img-1">
-              <img src="img/titan_performance_1776873424061.png" alt="Titan Performance" class="img-fluid hero-reveal-img img-2">
-              <img src="img/foto (12).jpeg" alt="Titan Real" class="img-fluid hero-reveal-img img-3">
+              <div class="hero-reveal-scroll-wrapper">
+              <img src="img/Hero parte 0.png" alt="Titan Blueprint" class="img-fluid hero-reveal-img img-0">
+                <img src="img/Hero parte 1.png" alt="Titan Blueprint" class="img-fluid hero-reveal-img img-1">
+                <img src="img/Hero parte 2.png" alt="Titan Performance" class="img-fluid hero-reveal-img img-2">
+                <img src="img/Hero parte 3.png" alt="Titan Real" class="img-fluid hero-reveal-img img-3">
+                              </div>
             </div>
+          </div>
+          <div class="hero-mobile-copy">
+            <p class="titan-desc">Engenharia naval de alta performance traduzida em embarcações exclusivas e personalizadas.</p>
+            <a href="#dna" class="btn-tech scrollto">EXPLORAR O PROJETO <i class="bi bi-arrow-down-right"></i></a>
           </div>
         </div>
       </div>
@@ -75,28 +117,37 @@
         <p>A espinha dorsal tecnológica de cada embarcação</p>
       </div>
 
-      <div class="row mt-5">
+      <div class="row mt-5 dna-feature-grid">
         <div class="col-md-4 stagger-item" data-aos="fade-up" data-aos-delay="100">
-          <div class="tech-card">
-            <div class="tech-icon"><i class="bi bi-layers"></i></div>
-            <h3>Infusão a Vácuo</h3>
-            <p>Construção ultraleve com resistência estrutural superior, garantindo melhor relação peso-potência.</p>
+          <div class="tech-card dna-text-card">
+            <div class="dna-feature-item">
+              <div class="tech-icon dna-feature-icon"><i class="bi bi-water"></i></div>
+              <h3>Porta Lateral hidráulica</h3>
+              <p>Permite otimizar sua experiência a bordo e simplificar o contato com a água.</p>
+            </div>
+            <div class="dna-feature-item">
+              <div class="tech-icon dna-feature-icon"><i class="bi bi-border-outer"></i></div>
+              <h3>Janela do costado</h3>
+              <p>Tendência no design náutico moderno, proporciona uma conexão visual direta com o mar.</p>
+            </div>
             <div class="tech-line"></div>
           </div>
         </div>
         <div class="col-md-4 stagger-item" data-aos="fade-up" data-aos-delay="200">
-          <div class="tech-card">
-            <div class="tech-icon"><i class="bi bi-shield-check"></i></div>
-            <h3>Wood-Free</h3>
-            <p>Composição 100% livre de madeira. Zero risco de apodrecimento, garantindo longevidade eterna do casco.</p>
+          <div class="tech-card dna-photo-card">
+            <div class="dna-photo-shell">
+              <img src="img/plataforma.png" alt="Vista superior da plataforma hidráulica de popa da Titan Cabin" class="dna-photo-img">
+              <div class="dna-photo-overlay"></div>
+            </div>
             <div class="tech-line"></div>
           </div>
         </div>
         <div class="col-md-4 stagger-item" data-aos="fade-up" data-aos-delay="300">
-          <div class="tech-card">
-            <div class="tech-icon"><i class="bi bi-water"></i></div>
-            <h3>Eficiência Hidrodinâmica</h3>
-            <p>Design projetado para cortes de onda precisos, proporcionando navegação estável até em mar grosso.</p>
+          <div class="tech-card dna-photo-card">
+            <div class="dna-photo-shell">
+              <img src="img/costado.png" alt="Detalhe da janela do costado da Titan Cabin" class="dna-photo-img">
+              <div class="dna-photo-overlay"></div>
+            </div>
             <div class="tech-line"></div>
           </div>
         </div>
@@ -115,23 +166,29 @@
         <div class="photo-overlay"></div>
         
         <!-- Content Container -->
-        <div class="container position-relative h-100 d-flex align-items-center justify-content-start" style="z-index: 3;">
+        <div class="container position-relative h-100 d-flex align-items-center justify-content-start" style="z-index: 6;">
           <!-- Pagination -->
           <div class="swiper-pagination photo-bg-pagination position-absolute"></div>
 
           <!-- Specs Box -->
           <div class="specs-panel ms-5" data-aos="fade-right">
-            <div class="section-title text-start mb-0">
-              <h2>Especificações Técnicas</h2>
-              <p>Comprimento: 11.35m</p>
-              <p>Largura: 3.2m</p>
-              <p>Calado: 0.42m</p>
-              <p>Peso: 4146Kg</p>
-              <p>Água: 120L</p>
-              <p>Combustível: 1200L</p>
-              <p>Motorização: 2x300hp - 2x400hp</p>
-              <p>Passageiros: 16</p>
-              <p>Pernoite: 2</p>
+            <button class="specs-panel-toggle" type="button" aria-expanded="false" aria-controls="specs-panel-content">
+              <span class="specs-panel-title">Especificações Técnicas</span>
+              <i class="bi bi-chevron-down specs-panel-icon" aria-hidden="true"></i>
+            </button>
+            <div class="specs-panel-content" id="specs-panel-content">
+              <div class="section-title text-start mb-0">
+                <h2>Especificações Técnicas</h2>
+                <p>Comprimento: 11.35m</p>
+                <p>Largura: 3.2m</p>
+                <p>Calado: 0.42m</p>
+                <p>Peso: 4146Kg</p>
+                <p>Água: 120L</p>
+                <p>Combustível: 1200L</p>
+                <p>Motorização: 2x300hp - 2x400hp</p>
+                <p>Passageiros: 16</p>
+                <p>Pernoite: 2</p>
+              </div>
             </div>
           </div>
         </div>
@@ -152,8 +209,9 @@
         </div>
       </section>
 
-      <section id="performance" class="performance-section dark-blueprint" style="z-index: auto;">
-        <div class="container position-relative" style="z-index: 3;">
+      <section id="performance" class="performance-section dark-blueprint">
+        
+        <div class="container position-relative">
           <div class="section-title text-light text-center" data-aos="fade-up">
             <h2>Performance Bruta</h2>
             <p>Números que redefinem a categoria</p>
@@ -163,17 +221,14 @@
             <!-- Featured Technical Image -->
             <div class="perf-featured-container mb-4">
               <div class="performance-scanner">
+                <img src="img/desempenho.png" alt="Titan Cabin Performance" class="img-fluid perf-main-img">
+                <div class="perf-image-overlay"></div>
                 <!-- Border lines for GSAP animation -->
                 <div class="perf-border-line pt-top"></div>
                 <div class="perf-border-line pt-right"></div>
                 <div class="perf-border-line pt-bottom"></div>
                 <div class="perf-border-line pt-left"></div>
-
-                <img src="img/desempenho.png" alt="Titan Cabin Performance" class="img-fluid perf-main-img">
-                <div class="perf-image-overlay"></div>
-                <div class="scan-line"></div>
-                
-                <!-- Interactive Hotspots (Simplified) -->
+                 <!-- Interactive Hotspots (Simplified) -->
                 <div class="perf-hotspot h1 pulse" data-target="perf-box-1">
                   <div class="hotspot-info left-sided">
                     <h4>Cruzeiro</h4>
@@ -194,6 +249,11 @@
                     <p>Poder total e performance bruta.</p>
                   </div>
                 </div>
+
+                
+                <div class="scan-line"></div>
+                
+               
               </div>
             </div>
 
@@ -207,7 +267,7 @@
                   </div>
                   <div class="box-body">
                     <div class="box-value">
-                      <span data-purecounter-start="0" data-purecounter-end="19.6" data-purecounter-decimals="1" data-purecounter-duration="2" class="purecounter">0</span>
+                      <span data-purecounter-start="0" data-purecounter-end="19.6" data-purecounter-decimals="1" data-purecounter-duration="2" data-purecounter-formater="en-US" data-purecounter-separator="." class="purecounter">0</span>
                       <span class="unit">NÓS</span>
                     </div>
                     <p class="box-label">CRUZEIRO ECONÔMICO</p>
@@ -240,7 +300,7 @@
                   </div>
                   <div class="box-body">
                     <div class="box-value">
-                      <span data-purecounter-start="0" data-purecounter-end="41.18" data-purecounter-decimals="2" data-purecounter-duration="2" class="purecounter">0</span>
+                      <span data-purecounter-start="0" data-purecounter-end="41.18" data-purecounter-decimals="2" data-purecounter-duration="2" data-purecounter-formater="en-US" data-purecounter-separator="." class="purecounter">0</span>
                       <span class="unit">NÓS</span>
                     </div>
                     <p class="box-label">VELOCIDADE DE TOP</p>
@@ -252,42 +312,24 @@
         </div>
       </section>
     </div> <!-- Fim do Wrapper Grid Unificado -->
-
     <!-- 4. Personalização -->
+     
+<div class="parallax-bg-element parallax-bg-4" data-speed="0.8"></div>
     <section id="personalization" class="personalization-section light-paper">
+      
       <div class="parallax-bg-element parallax-bg-1" data-speed="0.6"></div>
+      
       <div class="container">
         <div class="section-title text-light text-center" data-aos="fade-up">
-          <h2>Personalização Exclusiva</h2>
+          <h2 class="title-no-char-split">Personalização <span class="title-break-mobile" aria-hidden="true"></span>Exclusiva</h2>
           <p>Abaixo os principais destaques de acabamento</p>
         </div>
 
-        <div class="row position-relative mt-5">
-          <div class="col-lg-10">
-            <div class="hotspot-container" data-aos="zoom-in">
-              <div class="swiper personalizationSwiper">
-                <div class="swiper-wrapper">
-                  <div class="swiper-slide">
-                    <img src="img/titan_performance_1776873424061.png" alt="Titan Cabin 1" class="img-fluid performance-img">
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="img/foto (1).jpeg" alt="Titan Cabin 2" class="img-fluid performance-img">
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="img/foto (2).jpeg" alt="Titan Cabin 3" class="img-fluid performance-img">
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="img/foto (3).jpeg" alt="Titan Cabin 4" class="img-fluid performance-img">
-                  </div>
-                </div>
-                <div class="swiper-pagination personalization-progress"></div>
-              </div>
-            </div>
-          </div>
+        <div class="row align-items-stretch g-0 mt-5 personalization-grid">
 
-          <!-- Painel Desktop -->
-          <div class="col-lg-4 position-absolute end-0 top-50 translate-middle-y d-none d-lg-block" style="z-index: 5;">
-            <div class="options-panel w-100" data-aos="fade-left">
+        <!-- Options Panel -->
+          <div class="col-12 col-lg-4 d-flex">
+            <div class="options-panel options-panel--side w-100" data-aos="fade-left">
               <div class="options-list">
                 <label class="chalk-checkbox stagger-item"><input type="checkbox"><span class="chalk-checkmark"></span>Ar condicionado</label>
                 <label class="chalk-checkbox stagger-item"><input type="checkbox"><span class="chalk-checkmark"></span>Capa de Proteção modelo 8</label>
@@ -310,27 +352,42 @@
             </div>
           </div>
 
-          <!-- Painel Mobile -->
-          <div class="col-12 d-block d-lg-none mt-5">
-            <div class="options-panel w-100 mx-auto" data-aos="fade-up">
-              <div class="options-list">
-                <label class="chalk-checkbox stagger-item"><input type="checkbox"><span class="chalk-checkmark"></span>Ar condicionado</label>
-                <label class="chalk-checkbox stagger-item"><input type="checkbox"><span class="chalk-checkmark"></span>Capa de proteção</label>
-                <label class="chalk-checkbox stagger-item"><input type="checkbox"><span class="chalk-checkmark"></span>Carreta de encalhe</label>
-                <label class="chalk-checkbox stagger-item"><input type="checkbox"><span class="chalk-checkmark"></span>Geladeira </label>
-                <label class="chalk-checkbox stagger-item"><input type="checkbox"><span class="chalk-checkmark"></span>Guincho elétrico</label>
-                <label class="chalk-checkbox stagger-item"><input type="checkbox"><span class="chalk-checkmark"></span>Kit painel solar</label>
-                <label class="chalk-checkbox stagger-item"><input type="checkbox"><span class="chalk-checkmark"></span>Luz de proa</label>
-                <label class="chalk-checkbox stagger-item"><input type="checkbox"><span class="chalk-checkmark"></span>Luz subaquática</label>
-                <label class="chalk-checkbox stagger-item"><input type="checkbox"><span class="chalk-checkmark"></span>Mesa de cabine</label>
-                <label class="chalk-checkbox stagger-item"><input type="checkbox"><span class="chalk-checkmark"></span>Pintura de casco</label>
-                <label class="chalk-checkbox stagger-item"><input type="checkbox"><span class="chalk-checkmark"></span>Piso em madeira </label>
-                <label class="chalk-checkbox stagger-item"><input type="checkbox"><span class="chalk-checkmark"></span>Piso em EVA</label>
-                <label class="chalk-checkbox stagger-item"><input type="checkbox"><span class="chalk-checkmark"></span>Salvatagem completa</label>
-                <label class="chalk-checkbox stagger-item"><input type="checkbox"><span class="chalk-checkmark"></span>Tenda de proa</label>
+          <!-- Slider Column -->
+          <div class="col-lg-8 personalization-slider-col">
+            <div class="hotspot-container h-100" data-aos="fade-right">
+              <div class="swiper personalizationSwiper h-100">
+                <div class="swiper-wrapper">
+                  <div class="swiper-slide">
+                    <img src="img/foto (5).jpeg" alt="Titan Cabin 1" class="personalization-img">
+                    <div class="perf-image-overlay2"></div>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="img/foto (6).jpeg" alt="Titan Cabin 2" class="personalization-img">
+                    <div class="perf-image-overlay2"></div>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="img/foto (2).jpeg" alt="Titan Cabin 3" class="personalization-img">
+                    <div class="perf-image-overlay2"></div>
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="img/foto (3).jpeg" alt="Titan Cabin 4" class="personalization-img">
+                    <div class="perf-image-overlay2"></div>
+                  </div>
+                </div>
+                <div class="swiper-pagination personalization-progress"></div>
+                <!-- Custom dots navigation centered to the left -->
+                <div class="swiper-pagination personalization-bullets">
+                  <span class="bullet active" data-index="0"></span>
+                  <span class="bullet" data-index="1"></span>
+                  <span class="bullet" data-index="2"></span>
+                  <span class="bullet" data-index="3"></span>
+                </div>
               </div>
             </div>
           </div>
+
+          
+
         </div>
 
         <!-- Seleção de Motores (Carrossel) -->
@@ -355,7 +412,7 @@
                       </div>
                       <div class="engine-name">Mercury 300hp Verado</div>
                       <div class="engine-check">
-                        <img src="../assets/img/checkbox.webp" alt="Selected">
+                        <img src="../assets/img/checkbox.png" alt="Selected">
                       </div>
                     </label>
                   </div>
@@ -369,7 +426,7 @@
                       </div>
                       <div class="engine-name">Mercury 300hp Verado <br><small>com JOY</small></div>
                       <div class="engine-check">
-                        <img src="../assets/img/checkbox.webp" alt="Selected">
+                        <img src="../assets/img/checkbox.png" alt="Selected">
                       </div>
                     </label>
                   </div>
@@ -383,7 +440,7 @@
                       </div>
                       <div class="engine-name">Yamaha 300hp</div>
                       <div class="engine-check">
-                        <img src="../assets/img/checkbox.webp" alt="Selected">
+                        <img src="../assets/img/checkbox.png" alt="Selected">
                       </div>
                     </label>
                   </div>
@@ -397,7 +454,7 @@
                       </div>
                       <div class="engine-name">Suzuki 300hp</div>
                       <div class="engine-check">
-                        <img src="../assets/img/checkbox.webp" alt="Selected">
+                        <img src="../assets/img/checkbox.png" alt="Selected">
                       </div>
                     </label>
                   </div>
@@ -412,7 +469,7 @@
                       </div>
                       <div class="engine-name">Suzuki 325hp</div>
                       <div class="engine-check">
-                        <img src="../assets/img/checkbox.webp" alt="Selected">
+                        <img src="../assets/img/checkbox.png" alt="Selected">
                       </div>
                     </label>
                   </div>
@@ -427,7 +484,7 @@
                       </div>
                       <div class="engine-name">Yamaha 350hp</div>
                       <div class="engine-check">
-                        <img src="../assets/img/checkbox.webp" alt="Selected">
+                        <img src="../assets/img/checkbox.png" alt="Selected">
                       </div>
                     </label>
                   </div>
@@ -441,7 +498,7 @@
                       </div>
                       <div class="engine-name">Mercury 400hp V10 Verado <br><small>com JOY</small></div>
                       <div class="engine-check">
-                        <img src="../assets/img/checkbox.webp" alt="Selected">
+                        <img src="../assets/img/checkbox.png" alt="Selected">
                       </div>
                     </label>
                   </div>
@@ -455,7 +512,7 @@
                       </div>
                       <div class="engine-name">Yamaha 450hp</div>
                       <div class="engine-check">
-                        <img src="../assets/img/checkbox.webp" alt="Selected">
+                        <img src="../assets/img/checkbox.png" alt="Selected">
                       </div>
                     </label>
                   </div>
@@ -469,7 +526,7 @@
                       </div>
                       <div class="engine-name">Mercury 450hp Racing</div>
                       <div class="engine-check">
-                        <img src="../assets/img/checkbox.webp" alt="Selected">
+                        <img src="../assets/img/checkbox.png" alt="Selected">
                       </div>
                     </label>
                   </div>
@@ -481,10 +538,11 @@
         </div>
       </div>
     </section>
+          <div class="parallax-bg-element parallax-bg-2" data-speed="0.8"></div>
 
     <!-- 5. Prova Social (Carrossel Instagram) -->
     <section id="social" class="social-section dark-blueprint">
-      <div class="parallax-bg-element parallax-bg-2" data-speed="0.8"></div>
+
       
       <div class="container">
         <div class="row align-items-center">
@@ -496,7 +554,7 @@
             </div>
           </div>
 
-          <!-- Carrossel na Direita (Desktop) -->
+          <!-- Carrossel -->
           <div class="col-lg-6" data-aos="fade-left">
             <div class="swiper social-swiper">
               <div class="swiper-wrapper">
@@ -590,7 +648,7 @@
           </h2>
           <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
             <div class="accordion-body">
-              Como cada embarcação é construída de forma personalizada sob encomenda, o prazo varia de acordo com os detalhes do projeto, mas em média gira em torno de 4 a 6 meses.
+              Como cada embarcação é construída de forma personalizada e sob encomenda, o prazo varia de acordo com os detalhes do projeto.
             </div>
           </div>
         </div>
@@ -603,7 +661,7 @@
           </h2>
           <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
             <div class="accordion-body">
-              Sim! Realizamos a exportação das nossas embarcações com toda a assessoria documental necessária. Já possuímos modelos navegando em águas internacionais com total certificação.
+              Sim, nossas embarcações já foram exportadas para Curaçao, Bahamas e Estados Unidos.
             </div>
           </div>
         </div>
@@ -616,7 +674,7 @@
           </h2>
           <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
             <div class="accordion-body">
-              A Titan Cabin é projetada para receber parelhas de motores de popa de alta performance. Podemos adaptar o projeto para suportar as principais marcas e cavalarias do mercado, conforme a sua necessidade de velocidade e torque.
+              O modelo Cabin permite a utilização de parelhas entre 300hp a 450hp.
             </div>
           </div>
         </div>
@@ -629,7 +687,7 @@
           </h2>
           <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
             <div class="accordion-body">
-              O ponto de partida é definir o uso principal: pesca esportiva, lazer em família ou ambos. Em seguida, avalie o ambiente de navegação — mar aberto, baías ou rios — pois isso determina o casco e a motorização ideais. O comprimento define capacidade e conforto, enquanto os itens opcionais adaptam a embarcação ao seu estilo de vida. Nossa equipe técnica acompanha você desde a consultoria até a entrega, garantindo que cada detalhe do projeto faça sentido para o seu perfil de navegação.
+              O ponto de partida é definir o uso principal: pesca esportiva, lazer em família ou ambos. Em seguida, avalie o ambiente de navegação pois isso determina o casco e a motorização ideais. Entre em contato conosco para indicarmos a melhor opção de embarcação para sua necessidade.
             </div>
           </div>
         </div>
@@ -642,7 +700,7 @@
           </h2>
           <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
             <div class="accordion-body">
-              Trabalhamos com condições diferenciadas e flexíveis para viabilizar o seu projeto. As formas de pagamento incluem entrada + parcelas durante a construção, financiamento via instituições parceiras e permuta de embarcações. Entre em contato para receber uma proposta personalizada de acordo com o seu planejamento financeiro.
+              Trabalhamos com condições diferenciadas e flexíveis para viabilizar o seu projeto. Entre em contato para receber uma proposta personalizada de acordo com o seu planejamento financeiro.
             </div>
           </div>
         </div>
@@ -651,10 +709,11 @@
   </section>
 
   <div class="titan-bg-gradient-3">
-    <!-- 7. Lead Gen (Orçamento) -->
+    <!-- 7. Lead Gen (Orçamento) --><div class="parallax-bg-element parallax-bg-3" data-speed="0.8"></div>
     <section id="lead-gen" class="lead-section dark-blueprint py-5">
+      
       <!-- Parallax Background Element -->
-      <div class="parallax-bg-element parallax-bg-3" data-speed="0.8"></div>
+      
       
       <div class="container" data-aos="zoom-in">
         <div class="row justify-content-center">
@@ -673,16 +732,17 @@
                   <input type="email" name="email" class="form-control" placeholder="Seu E-mail" required title="Por favor, insira um endereço de e-mail válido">
                 </div>
                 <div class="col-md-6 mb-3">
-                  <input type="tel" name="phone" class="form-control" placeholder="WhatsApp / Telefone (apenas números)" required pattern="[0-9]+" minlength="10" maxlength="15" oninput="this.value = this.value.replace(/[^0-9]/g, '')" title="Por favor, insira apenas números (com DDD)">
+                  <input type="tel" name="phone" class="form-control" placeholder="WhatsApp com DDD (apenas numeros)" required pattern="[1-9]{2}9?[0-9]{8}" minlength="10" maxlength="11" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')" title="Informe um WhatsApp valido com DDD. Ex.: 48912345678">
                 </div>
                 <div class="col-12 mb-3">
-                  <textarea name="message" class="form-control" rows="4" placeholder="Mensagem ou dúvidas adicionais..."></textarea>
+                  <textarea name="message" class="form-control" rows="4" placeholder="Dúvidas ou comentários? Enviaremos junto com sua personalização!"></textarea>
                 </div>
                 
                 <!-- Hidden Fields for Personalization -->
                 <input type="hidden" name="engine" id="hiddenEngine">
                 <input type="hidden" name="optionals" id="hiddenOptionals">
                 <input type="hidden" name="subject" value="Interesse na Titan Cabin">
+                <input type="hidden" name="g-recaptcha-response" id="titanRecaptcha">
 
                 <div class="col-12">
                   <button type="submit" class="btn-submit-tech2 w-100">Solicitar Orçamento</button>
@@ -794,6 +854,7 @@
     <span>Conversar no WhatsApp</span>
   </a>
 
+  
   <!-- Vendor JS Files -->
   <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="../assets/vendor/swiper/swiper-bundle.min.js"></script>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+
+<!-- Páginas principais -->
+
+<url>
+  <loc>https://mastrodascia.com.br/</loc>
+  <lastmod>2026-07-07T00:00:00+00:00</lastmod>
+  <priority>1.00</priority>
+</url>
+<url>
+  <loc>https://mastrodascia.com.br/artigos</loc>
+  <lastmod>2026-07-07T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://mastrodascia.com.br/orcamento</loc>
+  <lastmod>2024-11-08T00:28:23+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://mastrodascia.com.br/videos</loc>
+  <lastmod>2024-06-14T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://mastrodascia.com.br/customizacao</loc>
+  <lastmod>2024-11-08T00:28:23+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+
+<!-- Páginas de produto -->
+
+<url>
+  <loc>https://mastrodascia.com.br/portfolio/7CC</loc>
+  <lastmod>2026-07-07T00:00:00+00:00</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://mastrodascia.com.br/portfolio/7XF</loc>
+  <lastmod>2024-11-08T03:05:54+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://mastrodascia.com.br/portfolio/8CC</loc>
+  <lastmod>2026-07-07T00:00:00+00:00</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://mastrodascia.com.br/portfolio/8XF</loc>
+  <lastmod>2024-11-08T03:05:54+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://mastrodascia.com.br/portfolio/85CC</loc>
+  <lastmod>2024-11-08T03:05:54+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://mastrodascia.com.br/portfolio/85XF</loc>
+  <lastmod>2024-11-08T03:05:54+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://mastrodascia.com.br/portfolio/Cabin</loc>
+  <lastmod>2024-11-08T03:05:54+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://mastrodascia.com.br/portfolio/Commuter</loc>
+  <lastmod>2024-11-08T03:05:54+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://mastrodascia.com.br/portfolio/TitanCC</loc>
+  <lastmod>2024-11-08T03:05:54+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://mastrodascia.com.br/portfolio/7XS</loc>
+  <lastmod>2024-11-08T03:05:54+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://mastrodascia.com.br/portfolio/8XS</loc>
+  <lastmod>2024-11-08T03:05:54+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://mastrodascia.com.br/portfolio/85XS</loc>
+  <lastmod>2024-11-08T03:05:54+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+
+<!-- Artigos individuais -->
+
+<url>
+  <loc>https://mastrodascia.com.br/artigos.html?artigo=bem-vindo-pagina-artigos</loc>
+  <priority>0.70</priority>
+</url>
+
+<url>
+  <loc>https://mastrodascia.com.br/artigos.html?artigo=posts-instagram-destaque</loc>
+  <priority>0.70</priority>
+</url>
+
+<url>
+  <loc>https://mastrodascia.com.br/artigos.html?artigo=manuais-tecnicos-para-download</loc>
+  <priority>0.70</priority>
+</url>
+
+<url>
+  <loc>https://mastrodascia.com.br/artigos.html?artigo=artigo-historia-do-catamarã</loc>
+  <priority>0.70</priority>
+</url>
+
+<url>
+  <loc>https://mastrodascia.com.br/artigos.html?artigo=artigo-infusao-a-vacuo-em-barcos</loc>
+  <priority>0.70</priority>
+</url>
+
+<url>
+  <loc>https://mastrodascia.com.br/artigos.html?artigo=artigo-tipos-de-cascos-em-lancha-catamarã</loc>
+  <priority>0.70</priority>
+</url>
+
+<url>
+  <loc>https://mastrodascia.com.br/artigos.html?artigo=artigo-como-escolher-lancha-para-pesca</loc>
+  <lastmod>2026-07-07T00:00:00+00:00</lastmod>
+  <priority>0.85</priority>
+</url>
+
+<url>
+  <loc>https://mastrodascia.com.br/artigos.html?artigo=artigo-rotina-de-manutencao-barcos</loc>
+  <priority>0.70</priority>
+</url>
+
+<url>
+  <loc>https://mastrodascia.com.br/artigos.html?artigo=artigo-hidrofoils-utilizados-em-lanchas-catamaras</loc>
+  <priority>0.70</priority>
+</url>
+
+<url>
+  <loc>https://mastrodascia.com.br/artigos.html?artigo=artigo-dicas-de-seguranca-navegacao</loc>
+  <priority>0.70</priority>
+</url>
+
+
+</urlset>

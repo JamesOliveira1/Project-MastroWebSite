@@ -167,8 +167,7 @@
       },
       "innovation": {
         "title": "Innovation",
-        "text": "Our development team is constantly testing new technologies to improve our catamarans, always seeking to exceed customer expectations and offer the newest in the segment."
-      }
+        "text": "Our development team is constantly seeking new technologies to improve our catamarans and exceed customer expectations. A milestone in this evolution is our partnership with Diab, a global leader in structural core materials. The result, utilizing the Divinycell series in sandwich construction, is a 25% to 30% weight reduction compared to conventional solid (monolithic) hulls."}
     },
     "portfolio": {
       "title": "Models",
@@ -184,46 +183,55 @@
     "features": {
       "tabs": {
         "tab1": "Nomad 8CC Launch",
-        "tab2": "Subscribe to our Newsletter!",
-        "tab3": "Articles and Videos",
-        "tab4": "Complete Catalog"
+        "tab2": "Explore Titan-Cabin",
+        "tab3": "Video Gallery",
+        "tab4": "Subscribe to Newsletter"
       },
       "tab1": {
-        "title": "The new 8CC has arrived!",
-        "li1": "Take the first look at the Nomad 8cc now.",
-        "li2": "The evolution of the Nomad line, with the comfort and performance you were waiting for."
+        "title": "The new Nomad 8CC has arrived!",
+        "li1": "The evolution of the Nomad line.",
+        "li2": "The comfort and performance for sport fishing you were waiting for.",
+        "btn_more": "Nomad 8CC fishing boat"
       },
       "tab2": {
-        "title": "Register and receive news and exclusive content first hand.",
-        "subtitle": "Subscribe to our newsletter:",
+        "title": "Titan Cabin: Learn more about this premium catamaran for fishing and leisure",
+        "p1": "Visit the launch campaign page and learn more about the model.",
+        "btn_access": "Access"
+      },
+      "tab3": {
+        "title": "Check out our video section",
+        "p1": "Follow sea trials of our fishing boats, manufacturing details and exclusive launches from Mastro D'Ascia.",
+        "btn_gallery": "Access gallery"
+      },
+      "tab4": {
+        "title": "Sign up to receive exclusive content",
         "form": {
           "name_placeholder": "Enter your name",
           "phone_placeholder": "Your phone",
           "email_placeholder": "Your email",
-          "submit": "Send"
+          "error_tooltip": "Something went wrong, please try again later...",
+          "success_tooltip": "Sign up successful!",
+          "submit": "Subscribe"
         },
-        "li1": "Receive our exclusive promotions and conditions.",
-        "li2": "No spam. Only relevant content about catamarans and shipyard news."
-      },
-      "tab3": {
-        "title": "Check out our articles and videos section",
-        "p1": "Our page is full of content about the universe of maritime navigation.",
-        "p2": "Click and share!",
-        "links": {
-          "community": "Community Posts",
-          "safety": "Safety Tips",
-          "manuals": "Technical Manuals"
-        },
-        "btn": {
-          "videos": "Video Gallery",
-          "articles": "Articles and Posts"
-        }
-      },
-      "tab4": {
-        "title": "Check out our complete catalog",
-        "li1": "Download for free and view all available models and configurations.",
-        "li2": "Everything you need to know to choose your next catamaran is here: models, measurements, engines, and differentials of each vessel."
+        "li1": "Tips and exclusive conditions.",
+        "li2": "Relevant content about fishing boats and shipyard news."
       }
+    },
+    "testimonials": {
+      "section_title": "Testimonials",
+      "subtitle": "Success stories",
+      "cta1": "Follow those who already live the Mastro D'Ascia experience at sea.",
+      "cta2": "See more at:",
+      "slide1": "\"Great achievements are made in partnership. Respect, vision and commitment to excellence.\"",
+      "slide2": "\"Wow... this is an amazing boat! Congratulations to the entire Mastro D'Ascia team for always improving to make our dreams come true.\"",
+      "slide3": "\"If I were asked for a word to define this boat, I'd say: spectacular.\"",
+      "slide4": "\"It's beautiful 👏👏... Congratulations to the Mastro D'Ascia team.\"",
+      "slide5": "\"Mastro D'Ascia is something out of this market's reality. Those who know, know.\"",
+      "slide6": "\"Ready to write new stories at sea.\"",
+      "slide7": "\"Amazing boat, pure on-board technology.\"",
+      "slide8": "\"Their boats are the best in performance and safety in Brazil. Perfect for diving and sport fishing.\"",
+      "slide9": "\"I had the pleasure of sailing and getting to know this boat, I fell in love! Congratulations MatroDascia 👏🏻\"",
+      "slide10": "\"Competence, seriousness and world-class product. If you're an ocean fishing enthusiast and want a safe, economical and high-performance boat, I recommend it.\""
     },
     "team": {
       "title": "Knowing more",
@@ -271,6 +279,7 @@
     "breadcrumb": "Articles",
     "welcome": {
       "p1": "Welcome to our knowledge space! Here you will find a wide variety of articles and texts carefully crafted to satisfy your curiosity and expand your horizons.",
+      "p1a": "If you're looking for a <strong>fishing boat</strong>, here we have gathered content to compare hulls, understand maintenance, safety, and choose the ideal model for ocean and sport fishing.",
       "p2": "Knowledge is within your reach. Let's explore together!"
     },
     "instagram": {
@@ -464,6 +473,14 @@
         "content": "Submit the passage plan or departure notice to the marina or club responsible for guarding the vessel; if not in a club or marina, let someone on land know where you plan to go with the vessel and what time you intend to return."
       }
     },
+    "divinycell": {
+      "title": "Divinycell Structural Core",
+      "p1": "<strong>Collaborative partnership setting new standards</strong> Diab, a pioneer in the development of foam core materials, became a vital partner in Mastro D’Ascia’s transition to advanced hull construction in 2011. The collaboration began during the shipyard’s development of its new generation of vacuum-infused catamarans and has since expanded as the yard successfully converted all of its models to sandwich construction (a composite design where two stronger skins are bonded to a lightweight core material). Mastro D’Ascia’s core requirement was to incorporate structural core materials to achieve high performance with smaller engines and lower fuel consumption. This necessitated a sandwich solution capable of providing superior fatigue resistance, increased stiffness, and significant weight reduction compared to conventional monolithic laminates.",
+      "p2": "<strong>Strategic selection of core materials</strong> The Titan Commuter is a 37-foot offshore power catamaran designed for extended-range expeditions. In this project, Mastro D’Ascia utilized Diab’s structural cores: the Divinycell H and HP series. The construction involved full vacuum infusion using a polyester resin system. The core materials were strategically selected to optimize the structure: Divinycell H80 and H100 were placed in the hull and tunnel sides to ensure high impact resistance. Divinycell H80 and H60 were used in decks, bulkheads, and non-structural partitions for critical weight optimization.",
+      "p3": "<strong>A tight collaboration overcame the challenges</strong> Diab Engineering Services was integral to the design and manufacturing process, offering guidance on resin compatibility, infusion parameters, and expert core selection for specific stress zones. Furthermore, Diab supplied the core materials as ready-for-infusion kits, which successfully minimized assembly time and material waste. A challenge encountered during the early prototype phase was minor print-through, visible on the tunnel surfaces when exposed to high temperatures. This issue was swiftly resolved through the application of the Divinycell HP-series core, which offers higher temperature resistance, coupled with adjustments to the vacuum cycles. The partnership also enabled the team to fine-tune the core density until the ideal stiffness-to-weight ratio was achieved.",
+      "p4": "<strong>Dramatic increase in performance and efficiency</strong> By integrating Diab’s high-performance structural core materials, Mastro D’Ascia achieved a 25-30% weight reduction compared to solid laminate constructions. Specifically, the Titan Commuter project realized a displacement reduction of approximately 1,200 kg versus conventional fiberglass builds. This significant weight saving delivered crucial performance benefits, including over 26% gain in fuel efficiency, a top-speed increase of more than 3 knots, increased fatigue resistance and stiffness, easier transport and handling, and an excellent surface finish that reduces the need for fairing. All together, this is a true win for sustainable boating. Mastro D’Ascia values Diab’s dependable supply chain, consistent quality, and technical expertise, all of which support the shipyard’s continuous commitment to product improvement. \"Working with Diab was a turning point for our production. Their materials gave us the combination of lightness and strength that our designs needed. The support we received from their team helped us achieve a new standard of quality and performance.\" Leonardo de Carlos Back, Director / Head of Product Development, Mastro D’Ascia.",
+      "p5": "Adapted from <a href=\"https://diabgroup.com/cases/marine-collaborative-composite-excellence-with-mastro-d-ascia/\" target=\"_blank\" rel=\"noopener\">diabgroup.com/cases/</a>"
+    },
     "sidebar": {
       "featured_posts": "Featured Posts",
       "all_articles": "All Articles",
@@ -474,6 +491,7 @@
       "history": "Catamaran History",
       "hydrofoils": "The Hydrofoil Revolution",
       "safety": "Safety Tips",
+      "divinycell": "Divinycell Structural Core",
       "manuals": "Third-party Manuals",
       "models": "Meet our Models",
       "share": "Share",
@@ -508,6 +526,10 @@
       "safety": {
         "title": "Safety Tips",
         "desc": "Check and remember some tips before leaving."
+      },
+      "divinycell": {
+        "title": "Divinycell Structural Core",
+        "desc": "Advanced composite engineering with Divinycell structural core"
       }
     }
   },

@@ -7,7 +7,7 @@ require '../phpmailer/src/Exception.php';
 require '../phpmailer/src/PHPMailer.php';
 require '../phpmailer/src/SMTP.php';
 // Loader de variáveis de ambiente/arquivo seguro
-require __DIR__ . '/config/env.php';
+require __DIR__ . '/config/env2.php';
 
 $response = array('success' => false);
 
@@ -31,11 +31,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         exit;
     }
 
+    // Desative apenas durante testes locais e volte para false ao finalizar.
+    $disableRecaptchaTemporarily = false;
+
     // Verifica o reCAPTCHA com a API do Google (cURL com fallback para stream)
     $recaptchaSecret = env('RECAPTCHA_SECRET');
     $recaptchaMinScore = (float) env('RECAPTCHA_MIN_SCORE', 0.5);
     $recaptchaData = ['success' => false, 'score' => 0];
-    if ($recaptchaSecret && $recaptchaToken) {
+    if ($disableRecaptchaTemporarily) {
+        $recaptchaData = ['success' => true, 'score' => 1];
+    } elseif ($recaptchaSecret && $recaptchaToken) {
         $post = [
             'secret' => $recaptchaSecret,
             'response' => $recaptchaToken,

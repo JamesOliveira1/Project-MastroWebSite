@@ -5,7 +5,7 @@ use PHPMailer\PHPMailer\Exception;
 require __DIR__ . '/../phpmailer/src/Exception.php';
 require __DIR__ . '/../phpmailer/src/PHPMailer.php';
 require __DIR__ . '/../phpmailer/src/SMTP.php';
-require __DIR__ . '/config/env.php';
+require __DIR__ . '/config/env2.php';
 
 $response = ['success' => false];
 $logFile = __DIR__ . '/../logs/send_material_request.log';

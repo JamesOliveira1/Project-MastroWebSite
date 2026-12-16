@@ -1,1 +1,3 @@
 [2026-04-24 14:04:53] {"status":"success","ip":"::1","name":"teste landingpage","email":"escrevaparajames@hotmail.com","phone":"48988344166","subject":"Interesse na Titan Cabin","time":"2026-04-24T14:04:53+02:00"}
+[2026-06-08 18:12:00] {"status":"recaptcha_failed","ip":"::1","success":false,"score":null,"action":null,"hostname":null,"error-codes":["browser-error"],"time":"2026-06-08T18:12:00+02:00"}
+[2026-06-08 18:13:31] {"status":"recaptcha_failed","ip":"::1","success":false,"score":null,"action":null,"hostname":null,"error-codes":["browser-error"],"time":"2026-06-08T18:13:31+02:00"}

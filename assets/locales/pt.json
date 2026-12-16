@@ -12,7 +12,7 @@
     "hull_types": "Tipos de Cascos",
     "maintenance_routine": "Rotina de Manutenção",
     "technical_manuals": "Manuais Técnicos",
-    "all_articles": "Todos os Artículos",
+    "all_articles": "Todos os Artigos",
     "contact": "Contato",
     "quote": "Customizar"
   },
@@ -503,7 +503,7 @@
       },
       "innovation": {
         "title": "Inovação",
-        "text": "Nosso time de desenvolvimento está constantemente testando novas tecnologias para aprimorar nossos catamarãs, buscando sempre superar as expectativas do cliente e poder oferecer o que há de mais novo no segmento."
+        "text": "Nosso time de desenvolvimento está constantemente buscando novas tecnologias para aprimorar nossos catamarãs e superar as expectativas dos clientes. Um marco dessa evolução é a parceria com a Diab, líder global em materiais de alma (core) estrutural. O resultado, utilizando as séries Divinycell na construção em sanduíche, é uma redução de peso de 25% a 30% em comparação aos cascos sólidos (monolíticos) convencionais."
       }
     },
     "portfolio": {
@@ -519,47 +519,56 @@
     },
     "features": {
       "tabs": {
-        "tab1": "Lançamento Nomad 8CC",
-        "tab2": "Assine nossa Newsletter!",
-        "tab3": "Artigos e Vídeos",
-        "tab4": "Catálogo Completo"
+        "tab1": "Lançamento Nomad 8cc",
+        "tab2": "Explore a Titan-Cabin",
+        "tab3": "Galeria de vídeos",
+        "tab4": "Assine a Newsletter"
       },
       "tab1": {
-        "title": "O novo 8CC chegou!",
-        "li1": "Dê a primeira olhada no Nomad 8cc agora.",
-        "li2": "A evolução da linha Nomad, com o conforto e performance que você estava esperando."
+        "title": "O novo Nomad 8CC chegou!",
+        "li1": "A evolução da linha Nomad.",
+        "li2": "O conforto e performance para pesca esportiva que você estava esperando.",
+        "btn_more": "Lancha de pesca Nomad 8CC"
       },
       "tab2": {
-        "title": "Cadastre-se e receba novidades e conteúdos exclusivos em primeira mão.",
-        "subtitle": "Assine nossa newsletter:",
+        "title": "Titan Cabin: Conheça em detalhes esse catamarã premium para pesca e lazer",
+        "p1": "Visite a página da campanha de lançamento e confira mais sobre o modelo.",
+        "btn_access": "Acessar"
+      },
+      "tab3": {
+        "title": "Confira nossa seção de vídeos",
+        "p1": "Acompanhe testes no mar das lanchas de pesca, detalhes de fabricação e lançamentos exclusivos da Mastro D'Ascia.",
+        "btn_gallery": "Acessar galeria"
+      },
+      "tab4": {
+        "title": "Cadastre-se para receber conteúdos exclusivos",
         "form": {
           "name_placeholder": "Digite seu nome",
           "phone_placeholder": "Seu telefone",
           "email_placeholder": "Seu e-mail",
-          "submit": "Enviar"
+          "error_tooltip": "Algo deu errado, tente novamente mais tarde...",
+          "success_tooltip": "Cadastro bem-sucedido!",
+          "submit": "Inscrever-se"
         },
-        "li1": "Receba as nossas promoções e condições exclusivas.",
-        "li2": "Sem spam. Só conteúdo relevante sobre barcos e novidades do estaleiro."
-      },
-      "tab3": {
-        "title": "Confira nossa seção de artigos e vídeos",
-        "p1": "Nossa página é cheia de conteúdo sobre o universo da navegação marítima.",
-        "p2": "Clique e compartilhe!",
-        "links": {
-          "community": "Posts da comunidade",
-          "safety": "Dicas de segurança",
-          "manuals": "Manuais técnicos"
-        },
-        "btn": {
-          "videos": "Galeria de Vídeos",
-          "articles": "Artigos e Posts"
-        }
-      },
-      "tab4": {
-        "title": "Confira nosso catálogo completo",
-        "li1": "Baixe gratuitamente e visualize todos os modelos e configurações disponíveis.",
-        "li2": "Tudo o que você precisa saber para escolher seu próximo catamarã está aqui: modelos, medidas, motorização e diferenciais de cada embarcação."
+        "li1": "Dicas e condições exclusivas.",
+        "li2": "Conteúdo relevante sobre lanchas de pesca e novidades do estaleiro."
       }
+    },
+    "testimonials": {
+      "section_title": "Depoimentos",
+      "subtitle": "Histórias de sucesso",
+      "cta1": "Acompanhe quem já vive a experiência Mastro D'Ascia no mar.",
+      "cta2": "Veja mais em:",
+      "slide1": "\"Grandes conquistas sao feitas em parceria. Respeito, visao e compromisso com o melhor.\"",
+      "slide2": "\"Uauuu... essa e um show de barco! Parabens a toda equipe Mastro D'Ascia por estar sempre se aperfeicoando para realizar nossos sonhos.\"",
+      "slide3": "\"Se me pedissem uma palavra para definir essa embarcacao eu diria: espetaculo.\"",
+      "slide4": "\"Ficou linda 👏👏... Parabens para a equipe Mastro D'Ascia.\"",
+      "slide5": "\"Mastro D'Ascia e algo fora da realidade do mercado. Quem conhece sabe.\"",
+      "slide6": "\"Pronto para escrever novas historias no mar.\"",
+      "slide7": "\"Barco fantastico, pura tecnologia embarcada.\"",
+      "slide8": "\"Os barcos deles são o que tem de melhor em desempenho e segurança no Brasil. Perfeitas para mergulho e pesca esportiva.\"",
+      "slide9": "\"Tive o prazer de navegar e conhecer esse barco, deixou apaixonado ! Parabéns MatroDascia 👏🏻\"",
+      "slide10": "\"Competência, seriedade e produto de primeiro mundo. Se você eh amante da pesca oceânica e quer uma lancha segura, econômica e de alta performace, recomendo.\""
     },
     "team": {
       "title": "Conhecendo mais",
@@ -606,7 +615,8 @@
     "title": "Mídia e Artigos",
     "breadcrumb": "Artigos",
     "welcome": {
-      "p1": "Bem-vindo ao nosso espaço de conhecimento! Aqui, você encontrará uma ampla variedade de artigos e textos cuidadosamente elaborados para satisfazer sua curiosidade e expandir seus horizontes.",
+      "p1": "Bem-vindo ao nosso espaço de conhecimento! Aqui, você encontrará uma ampla variedade de artigos e textos cuidadosamente elaborados para satisfazer sua curiosidade e ampliar seus horizontes.",
+      "p1a": "Se você está pesquisando por <strong>lancha de pesca</strong>, aqui reunimos conteúdos para comparar cascos, entender manutenção, segurança e escolher o modelo ideal para pesca oceânica e esportiva.",
       "p2": "O conhecimento está ao seu alcance. Vamos explorar juntos!"
     },
     "instagram": {
@@ -800,6 +810,14 @@
         "content": "Entregue o plano de navegação ou aviso de saída a marina ou clube responsável pela guarda da embarcação, se não estiver em clube ou marina, deixe alguém em terra ciente para onde você planeja ir com a embarcação e a que horas pretende retornar."
       }
     },
+    "divinycell": {
+      "title": "Core estrutural Divinycell",
+      "p1": "<strong>Parceria colaborativa para estabelecer novos padrões</strong>\n                  A Diab, empresa da vanguarda do desenvolvimento de materiais de núcleo de espuma tornou-se uma parceira vital na\n                  transição da Mastro D’Ascia para a construção avançada de cascos em 2011. A colaboração começou durante o\n                  desenvolvimento da nova geração de catamarãs por infusão do estaleiro e, desde então, a parceria se expandiu à\n                  medida que o estaleiro converteu com sucesso todos os seus modelos para a construção em sanduíche (um design\n                  composto onde duas camadas mais resistentes são coladas a um material leve do núcleo).\n              \n                  O requisito fundamental era incorporar materiais de alma (core) estruturais para alcançar alto desempenho com\n                  motores menores e menor consumo de combustível. Isso exigia uma solução em sanduíche capaz de proporcionar\n                  resistência superior à fadiga, maior rigidez e uma redução significativa de peso em comparação com os laminados\n                  monolíticos convencionais.",
+      "p2": "<strong>Seleção estratégica dos materiais</strong>\n                  O Titan Commuter é um catamarã a motor offshore de 37 pés, projetado para expedições de longo alcance. Neste\n                  projeto, a Mastro D’Ascia utilizou as almas estruturais da Diab: as séries Divinycell H e HP. A construção envolveu\n                  infusão a vácuo completa utilizando um sistema de resina poliéster.\n              \n                  Os materiais de alma foram selecionados estrategicamente para otimizar a estrutura:\n              \n                  Divinycell H80 e H100 foram posicionados no casco e nas laterais do túnel (canal entre os cascos) para garantir alta\n                  resistência ao impacto.\n              \n                  Divinycell H80 e H60 foram utilizados em conveses, anteparas e divisórias não estruturais para uma otimização\n                  crítica do peso.",
+      "p3": "<strong>Uma colaboração estreita superou os desafios</strong>\n                  A Diab Engineering Services foi parte integrante do processo de projeto e fabricação, oferecendo orientação sobre\n                  compatibilidade de resinas, parâmetros de infusão e seleção especializada de almas para zonas de esforço específico.\n                  Além disso, a Diab forneceu os materiais de alma em kits prontos para infusão, o que minimizou com sucesso o tempo\n                  de montagem e o desperdício de material.\n              \n                  Um desafio enfrentado durante a fase inicial do protótipo foi um leve print-through (marcação da textura da fibra na\n                  superfície), visível nas superfícies do túnel quando expostas a altas temperaturas. Esse problema foi resolvido\n                  rapidamente através da aplicação da alma da série Divinycell HP, que oferece maior resistência a temperaturas\n                  elevadas, combinada com ajustes nos ciclos de vácuo. A parceria também permitiu à equipe ajustar a densidade da alma\n                  até que a relação ideal entre rigidez e peso fosse alcançada.",
+      "p4": "<strong>Aumento dramático de desempenho e eficiência</strong>\n                  Ao integrar os materiais de alma estrutural de alto desempenho da Diab, a Mastro D’Ascia alcançou uma redução de\n                  peso de 25% a 30% em comparação com as construções em laminado sólido (monolítico). Especificamente, o projeto do\n                  Titan Commuter obteve uma redução de deslocamento de aproximadamente 1.200 kg em relação às construções\n                  convencionais em fibra de vidro.\n              \n                  Esta economia significativa de peso trouxe benefícios cruciais de desempenho, incluindo um ganho de mais de 26% na\n                  eficiência de combustível, um aumento na velocidade máxima de mais de 3 nós, maior resistência à fadiga e rigidez,\n                  facilidade de transporte e manuseio, e um excelente acabamento superficial que reduz a necessidade de\n                  emassamento/lanternagem. Juntos, esses fatores representam uma verdadeira vitória para a navegação sustentável.\n              \n                  A Mastro D’Ascia valoriza a cadeia de suprimentos confiáveis da Diab, a qualidade consistente e a expertise técnica,\n                  que apoiam o compromisso contínuo do estaleiro com a melhoria do produto.\n              \n                  \"Trabalhar com a Diab foi um divisor de águas para a nossa produção. Os materiais deles nos deram a combinação de\n                  leveza e resistência que os nossos projetos exigiam. O suporte que recebemos da sua equipe nos ajudou a alcançar um\n                  novo padrão de qualidade e desempenho.\"\n              \n                  — Leonardo de Carlos Back, Diretor / Chefe de Desenvolvimento de Produto, Mastro D’Ascia.",
+      "p5": "Adaptado de <a href=\"https://diabgroup.com/cases/marine-collaborative-composite-excellence-with-mastro-d-ascia/\" target=\"_blank\" rel=\"noopener\">diabgroup.com/cases/</a>"
+    },
     "sidebar": {
       "featured_posts": "Posts em destaque",
       "all_articles": "Todos os artigos",
@@ -810,6 +828,7 @@
       "history": "História do catamarã",
       "hydrofoils": "A Revolução dos Hidrofoils",
       "safety": "Dicas de Segurança",
+      "divinycell": "Core estrutural Divinycell",
       "manuals": "Manuais de terceiros",
       "models": "Conheça nossos Modelos",
       "share": "Compartilhar",
@@ -844,6 +863,10 @@
       "safety": {
         "title": "Dicas de Segurança",
         "desc": "Confira e relembre algumas dicas antes de partir."
+      },
+      "divinycell": {
+        "title": "Core estrutural Divinycell",
+        "desc": "Utilização da engenharia avançada de compósitos Diab"
       }
     }
   },

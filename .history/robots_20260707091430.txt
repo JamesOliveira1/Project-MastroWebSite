@@ -1,0 +1,34 @@
+# robots.txt for mastrodascia.com.br
+
+User-agent: *
+
+# Permitir tudo por padrão
+Allow: /
+
+# Permitir indexação das páginas principais
+Allow: /$
+Allow: /index
+Allow: /artigos
+Allow: /orcamento
+Allow: /customizacao
+Allow: /videos
+
+# Permitir indexação das páginas de produtos e artigos
+Allow: /portfolio/
+Allow: /*?artigo=
+
+# Permitir para renderização
+Allow: /assets/
+
+# Bloquear indexação do conteúdo privado
+Disallow: /old/
+Disallow: /phpmailer/
+Disallow: /forms/
+Disallow: /logs/
+Disallow: /progenese/
+Disallow: /404.html
+
+# Sitemap
+Sitemap: https://mastrodascia.com.br/sitemap.xml
+
+
