@@ -16,7 +16,7 @@
 
   <title>Nomad 8CC — Lancha Catamarã de Pesca Oceânica | Mastro D'Ascia</title>
   <meta name="description"
-    content="Conheça a Nomad 8CC, lancha catamarã de pesca oceânica com console central, infusão a vácuo, alta estabilidade e personalização sob medida.">
+    content="Conheça a Nomad 8CC, lancha catamarã de pesca oceânica com console central, infusão a vácuo, alta estabilidade feita sob medida">
   <meta property="og:title" content="Nomad 8CC | Mastro D'Ascia Náutica">
   <meta property="og:description"
     content="Personalize sua Nomad 8CC escolhendo motorização e opcionais exclusivos para pesca oceânica de alto desempenho.">
@@ -45,7 +45,7 @@
 <body class="nomad-page">
 
   <!-- =========================================================
-       1. HERO SECTION (sem botões de navegação, apenas logo centralizada)
+       1. HERO SECTION 
        ========================================================= -->
   <header class="hero-wrapper" id="top">
     <div class="hero-card">
@@ -53,8 +53,13 @@
         aria-label="Catamarã Nomad 8CC navegando em mar aberto"></div>
       <div class="hero-overlay"></div>
 
-      <!-- Recorte central superior para a logo (fiel ao template) -->
+      <!-- Recorte central superior para a logo (SVG único sem emendas) -->
       <div class="hero-top-notch">
+        <svg class="hero-notch-bg" viewBox="0 0 228 68" fill="none" aria-hidden="true">
+          <path
+            d="M0 0 H228 C210 0 202 8 202 26 V32 C202 52 186 68 166 68 H62 C42 68 26 52 26 32 V26 C26 8 18 0 0 0 Z"
+            fill="#f0f0f0" />
+        </svg>
         <a href="../index.html" class="hero-brand" aria-label="Mastro D'Ascia Náutica - Página inicial">
           <img src="../assets/img/logo azul.png" alt="Mastro D'Ascia">
         </a>
@@ -66,15 +71,10 @@
           NOMAD 8CC
           <span class="hero-title-sub">
             PERFORMANCE OFFSHORE
-            <span class="hero-title-pill" aria-hidden="true"></span>
           </span>
         </h1>
-        <p class="hero-lead">
-          Catamarã de pesca oceânica com console central, construído por infusão a vácuo para unir planeio rápido,
-          estabilidade superior e baixo custo operacional em mar aberto.
-        </p>
         <a href="#motorizacao" class="btn-pill btn-pill--dark hero-cta">
-          CUSTOMIZAR MODELO <i class="bi bi-arrow-right"></i>
+          CUSTOMIZAR O MODELO <i class="bi bi-arrow-down"></i>
         </a>
       </div>
     </div>
@@ -82,16 +82,16 @@
     <!-- Barra flutuante sobreposta à base do Hero (mesma geometria da barra de reserva do template) -->
     <div class="hero-specs-bar" aria-label="Especificações principais da Nomad 8CC">
       <div class="spec-cell">
-        <span class="spec-label">COMPRIMENTO</span>
-        <span class="spec-value">8,70m <i class="bi bi-rulers"></i></span>
+        <span class="spec-label">VELOCIDADE DE CRUZEIRO</span>
+        <span class="spec-value">26,4 NÓS <i class="bi bi-graph-up-arrow"></i></span>
       </div>
       <div class="spec-cell">
-        <span class="spec-label">MOTORIZAÇÃO</span>
-        <span class="spec-value">2×115 a 2×150 HP <i class="bi bi-speedometer2"></i></span>
+        <span class="spec-label">VELOCIDADE MÁXIMA</span>
+        <span class="spec-value">43,7 NÓS <i class="bi bi-speedometer2"></i></span>
       </div>
       <div class="spec-cell">
         <span class="spec-label">AUTONOMIA</span>
-        <span class="spec-value">312 Milhas <i class="bi bi-compass"></i></span>
+        <span class="spec-value">360 Milhas <i class="bi bi-compass"></i></span>
       </div>
       <div class="spec-cell">
         <span class="spec-label">CAPACIDADE</span>
@@ -106,28 +106,25 @@
   <main>
 
     <!-- =========================================================
-         2. GALERIA DE FOTOS (Fan/perspectiva fiel ao modelo)
+         2. GALERIA DE FOTOS (Carrossel arrastável com paginação por pontos)
          ========================================================= -->
     <section class="gallery-section" id="galeria">
       <div class="container">
         <div class="section-heading text-center reveal">
-          <h2>CONHEÇA A NOMAD 8CC<br>EM CADA DETALHE.</h2>
+          <h2>CONHEÇA A NOMAD 8CC<br><span class="section-heading-sub">EM CADA DETALHE.</span></h2>
+          <p class="section-subcopy gallery-lead">
+            Catamarã de pesca oceânica com console central, construído por infusão a vácuo para unir planeio rápido,
+            estabilidade superior e baixo custo operacional em mar aberto.
+          </p>
         </div>
 
         <div class="gallery-stage" aria-live="polite">
           <div class="gallery-track" id="galleryTrack">
-            <!-- Renderizado / atualizado dinamicamente via JS para permitir paginação suave -->
+            <!-- Renderizado dinamicamente via JS com todas as fotos da 8CC -->
           </div>
         </div>
 
-        <div class="gallery-controls">
-          <button type="button" class="circle-nav-btn" id="galleryPrev" aria-label="Fotos anteriores">
-            <i class="bi bi-arrow-left"></i>
-          </button>
-          <button type="button" class="circle-nav-btn is-primary" id="galleryNext" aria-label="Próximas fotos">
-            <i class="bi bi-arrow-right"></i>
-          </button>
-        </div>
+        <div class="gallery-dots" id="galleryDots" role="tablist" aria-label="Navegação da galeria"></div>
       </div>
     </section>
 
@@ -155,7 +152,11 @@
               </div>
               <div class="craft-mini-specs">
                 <div class="mini-spec-item">
-                  <span class="mini-spec-label">Boca</span>
+                  <span class="mini-spec-label">Comprimento</span>
+                  <strong>8,7m</strong>
+                </div>
+                <div class="mini-spec-item">
+                  <span class="mini-spec-label">Largura</span>
                   <strong>2,45m</strong>
                 </div>
                 <div class="mini-spec-item">
@@ -167,6 +168,10 @@
                   <strong>400L</strong>
                 </div>
                 <div class="mini-spec-item">
+                  <span class="mini-spec-label">Peso</span>
+                  <strong>1800kg</strong>
+                </div>
+                <div class="mini-spec-item">
                   <span class="mini-spec-label">Água</span>
                   <strong>50L</strong>
                 </div>
@@ -176,13 +181,19 @@
 
           <!-- Faixa branca de marcas parceiras -->
           <div class="partners-bar">
-            <span class="partners-label">USED &amp; TRUSTED BY</span>
+            <span class="partners-label">Qualidade garantida por</span>
             <div class="partners-logos">
               <div class="partner-item" title="Yamaha Marine">
                 <img src="../assets/img/suppliers/supp-1.png" alt="Yamaha">
               </div>
+               <div class="partner-item" title="SIMRAD">
+                <img src="../assets/img/suppliers/supp-4.png" alt="SIMRAD">
+              </div>
               <div class="partner-item" title="Mercury Outboards">
                 <img src="../assets/img/suppliers/supp-2.png" alt="Mercury">
+              </div>
+               <div class="partner-item" title="DIAB Structural Core">
+                <img src="../assets/img/suppliers/client-5.png" alt="EQUINAUTIC">
               </div>
               <div class="partner-item" title="Suzuki Marine">
                 <img src="../assets/img/suppliers/supp-3.png" alt="Suzuki Marine">
@@ -190,12 +201,7 @@
               <div class="partner-item" title="DIAB Structural Core">
                 <img src="../assets/img/diab-logo.png" alt="DIAB">
               </div>
-              <div class="partner-item partner-item--text" title="Simrad Marine Electronics">
-                <span class="partner-wordmark">SIMRAD</span>
-              </div>
-              <div class="partner-item partner-item--text" title="Standard Horizon">
-                <span class="partner-wordmark partner-wordmark--sub">STANDARD HORIZON</span>
-              </div>
+            
             </div>
           </div>
         </div>
@@ -206,11 +212,13 @@
          4. CUSTOMIZAÇÃO — ESCOLHA DA MOTORIZAÇÃO (Exclusive Yachts Service)
          ========================================================= -->
     <section class="engines-section" id="motorizacao">
+      <!-- Fundo parallax entre a seção 3 e a seção 4 -->
+      <div class="parallax-bg-element nomad-parallax-bg nomad-parallax-bg--engines" data-speed="0.6" aria-hidden="true"></div>
       <div class="container">
         <div class="engines-header reveal">
           <div>
             <h2>ESCOLHA A<br>MOTORIZAÇÃO</h2>
-            <p class="section-subcopy">Selecione a parelha ideal para a Nomad 8CC (faixa recomendada de 2×115HP a
+            <p class="section-subcopy">Selecione a parelha ideal para a Nomad 8CC <br> (faixa recomendada de 2×115HP a
               2×150HP).</p>
           </div>
           <div class="engines-nav">
@@ -303,6 +311,8 @@
          5. CUSTOMIZAÇÃO — ESCOLHA DE OPCIONAIS (We Deliver Exceptional Experiences)
          ========================================================= -->
     <section class="optionals-section" id="opcionais">
+      <!-- Fundo parallax antes da seção 5 (lado esquerdo) -->
+      <div class="parallax-bg-element nomad-parallax-bg nomad-parallax-bg--left" data-speed="0.5" aria-hidden="true"></div>
       <div class="container">
         <div class="optionals-layout">
 
@@ -449,12 +459,13 @@
          6. EXPLORE BREATHTAKING COASTAL JOURNEYS (recriada fielmente ao layout S-curve)
          ========================================================= -->
     <section class="journey-section" id="jornada">
+      <!-- Fundo parallax na seção 6 (lado direito) -->
+      <div class="parallax-bg-element nomad-parallax-bg nomad-parallax-bg--right" data-speed="0.45" aria-hidden="true"></div>
       <div class="container">
         <div class="section-heading text-center reveal">
-          <h2>EXPLORE BREATHTAKING<br>COASTAL JOURNEYS</h2>
+          <h2>Explore todas as possibilidades <br><span class="section-heading-sub">com a Mastro D'Ascia</span></h2>
           <p class="section-subcopy journey-sub">
-            Enjoy a hassle-free start to your ocean adventure with our quick reservation system. Choose your ideal
-            yacht, set your date, and book in minutes—it's that simple.
+            Cada etapa da jornada da sua embarcação é pensada para oferecer qualidade, conforto e liberdade para você aproveitar o mar do seu jeito.
           </p>
         </div>
 
@@ -466,15 +477,15 @@
               stroke="#7A8E9E" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round" />
           </svg>
 
-          <!-- Nó 1 (Esquerda + Badge Teal vertical) -->
+          <!-- Nó 1 (Esquerda + Foto circular) -->
           <div class="journey-node journey-node--left reveal" style="--node-top: 2%;">
             <div class="journey-pill">
               <div class="journey-text">
-                <h3>SAIL THE SAPPHIRE COAST</h3>
-                <p>Glide across crystal-clear waters where endless blue horizons meet tranquility.</p>
+                <h3>PREPARADA PARA A PESCA OCEÂNICA</h3>
+                <p>Construída para longas jornadas, oferece autonomia e espaços dedicados para pesca, permitindo alcançar pontos distantes da costa.</p>
               </div>
-              <div class="journey-badge journey-badge--icon">
-                <i class="bi bi-compass"></i>
+              <div class="journey-badge journey-badge--photo">
+                <img src="../assets/img/pescaoceanica.jpg" alt="Pesca oceânica com a Nomad 8CC">
               </div>
             </div>
           </div>
@@ -483,11 +494,11 @@
           <div class="journey-node journey-node--right reveal" style="--node-top: 17%;">
             <div class="journey-pill">
               <div class="journey-badge journey-badge--photo">
-                <img src="../assets/img/produtos/8CC/foto (10).jpg" alt="Nomad 8CC em navegação">
+                <img src="../assets/img/mergulho.jpg" alt="Estrutura para mergulho na Nomad 8CC">
               </div>
               <div class="journey-text">
-                <h3>ISLAND-HOPPING IN PARADISE</h3>
-                <p>Discover hidden islands, secluded beaches, and vibrant marine life at sea.</p>
+                <h3>ESTRUTURA PARA MERGULHO</h3>
+                <p>Com escadas e acessórios que facilitam o acesso à água, oferece estrutura adequada para a prática do mergulho.</p>
               </div>
             </div>
           </div>
@@ -496,24 +507,24 @@
           <div class="journey-node journey-node--left reveal" style="--node-top: 33%;">
             <div class="journey-pill">
               <div class="journey-text">
-                <h3>AZURE WATERS FREEDOM</h3>
-                <p>Escape the ordinary and sail through serene waters designed for relaxation.</p>
+                <h3>MAIS ESPAÇO PARA O LAZER</h3>
+                <p>A arquitetura do catamarã tem um melhor aproveitamento dos espaços internos, dando mais liberdade para aproveitar com sua família e amigos.</p>
               </div>
               <div class="journey-badge journey-badge--photo">
-                <img src="../assets/img/produtos/8CC/foto (11).jpg" alt="Proa da Nomad 8CC">
+                <img src="../assets/img/familia.jpg" alt="Espaço para lazer com família e amigos">
               </div>
             </div>
           </div>
 
-          <!-- Nó 4 (Direita + Badge Teal ícone) -->
+          <!-- Nó 4 (Direita + Foto circular) -->
           <div class="journey-node journey-node--right reveal" style="--node-top: 49%;">
             <div class="journey-pill">
-              <div class="journey-badge journey-badge--icon">
-                <i class="bi bi-tsunami"></i>
+              <div class="journey-badge journey-badge--photo">
+                <img src="../assets/img/produtos/8CC/foto (14).jpg" alt="Nomad 8CC pronta para navegar">
               </div>
               <div class="journey-text">
-                <h3>ELEGANT ESCAPES AT SEA</h3>
-                <p>Where refined comfort and breathtaking coastal views come together.</p>
+                <h3>PRONTA PARA NAVEGAR</h3>
+                <p>Após os testes de mar e a preparação da documentação, sua embarcação é entregue pronta para você começar uma nova experiência no mar.</p>
               </div>
             </div>
           </div>
@@ -522,11 +533,11 @@
           <div class="journey-node journey-node--left reveal" style="--node-top: 66%;">
             <div class="journey-pill">
               <div class="journey-text">
-                <h3>PREMIUM FLEET</h3>
-                <p>Modern, well-maintained boats built for comfort, performance, and style.</p>
+                <h3>CONSTRUÇÃO COM QUALIDADE</h3>
+                <p>Sua lancha ganha forma em nosso estaleiro, com materiais de qualidade e tecnologia nos processos. Acompanhe de perto cada etapa da construção.</p>
               </div>
               <div class="journey-badge journey-badge--photo">
-                <img src="../assets/img/produtos/8CC/foto (3).jpg" alt="Convés de pesca Nomad 8CC">
+                <img src="../assets/img/estaleiro.jpg" alt="Construção com qualidade no estaleiro Mastro D'Ascia">
               </div>
             </div>
           </div>
@@ -535,11 +546,11 @@
           <div class="journey-node journey-node--right reveal" style="--node-top: 82%;">
             <div class="journey-pill">
               <div class="journey-badge journey-badge--photo">
-                <img src="../assets/img/produtos/8CC/foto (16).jpg" alt="Segurança e estabilidade Nomad 8CC">
+                <img src="../assets/img/produtos/Cabin/fotos projeto/projeto 1.jpeg" alt="Projeto personalizado da embarcação">
               </div>
               <div class="journey-text">
-                <h3>SAFETY FIRST</h3>
-                <p>All vessels are safety-checked, insured, and supported by expert assistance.</p>
+                <h3>PROJETO PERSONALIZADO</h3>
+                <p>Defina cada detalhe da sua embarcação com nosso consultor, personalizando sua lancha de acordo com suas necessidades.</p>
               </div>
             </div>
           </div>
@@ -553,24 +564,11 @@
     <section class="summary-section" id="resumo">
       <div class="container">
         <div class="summary-card reveal">
-          <!-- Curvas tracejadas decorativas no fundo (mesmo estilo da seção 6) -->
-          <svg class="summary-bg-curve summary-bg-curve--1" viewBox="0 0 360 520" fill="none" aria-hidden="true">
-            <path d="M40 12 C 260 65, 65 215, 290 295 C 405 335, 195 445, 310 510"
-              stroke="rgba(255,255,255,0.16)" stroke-width="1.6" stroke-dasharray="6 8" stroke-linecap="round" />
-          </svg>
-          <svg class="summary-bg-curve summary-bg-curve--2" viewBox="0 0 420 340" fill="none" aria-hidden="true">
-            <path d="M12 290 C 125 250, 140 90, 275 110 C 375 125, 320 265, 410 40"
-              stroke="rgba(255,255,255,0.13)" stroke-width="1.5" stroke-dasharray="5 8" stroke-linecap="round" />
-          </svg>
-          <svg class="summary-bg-curve summary-bg-curve--3" viewBox="0 0 260 360" fill="none" aria-hidden="true">
-            <path d="M220 15 C 60 60, 210 185, 85 260 C 20 298, 125 338, 175 352"
-              stroke="rgba(255,255,255,0.12)" stroke-width="1.4" stroke-dasharray="4 7" stroke-linecap="round" />
-          </svg>
-
           <div class="summary-inner">
             <div class="summary-header">
-              <h2>NOMAD 8CC<br>SUA CONFIGURAÇÃO</h2>
-              <p class="summary-lead">Confira o resumo do que você escolheu antes de enviar seu pedido de orçamento.</p>
+              <h2>NOMAD 8CC<br><span class="section-heading-sub2">SUA CONFIGURAÇÃO</span></h2>
+              <p class="summary-lead">
+                <p>Os itens selecionados serão enviados automaticamente para um consultor prosseguir o atendimento.</p></p>
             </div>
 
             <!-- BLOCO 1: Foto + Resumo agrupados -->
@@ -581,7 +579,7 @@
                   <img src="../assets/img/produtos/8CC/fotoprincipal.jpg" alt="Sua Nomad 8CC customizada">
                   <!-- Check que aparece sobre a foto quando o cliente escolhe algo -->
                   <span class="photo-check-badge" id="photoCheckBadge" hidden aria-label="Barco customizado">
-                    <i class="bi bi-check-circle-fill"></i> Customizada
+                    <i class="bi bi-check-circle-fill"></i> Customizado!
                   </span>
                 </div>
               </div>
@@ -589,11 +587,10 @@
               <div class="summary-details">
                 <!-- Estado vazio: nada customizado ainda -->
                 <div class="summary-empty" id="summaryEmpty">
-                  <span class="summary-step-tag">PASSO 1 — PERSONALIZE</span>
                   <h3>Nenhum item escolhido ainda</h3>
                   <p>Selecione uma motorização ou adicione opcionais acima para montar a sua Nomad 8CC ideal.</p>
                   <div class="summary-empty-actions">
-                    <a href="#motorizacao" class="btn-pill btn-pill--light">
+                    <a href="#motorizacao" class="btn-pill btn-pill--outline-light">
                       <i class="bi bi-speedometer2"></i> Escolha seu motor
                     </a>
                     <a href="#opcionais" class="btn-pill btn-pill--outline-light">
@@ -635,9 +632,7 @@
             <!-- BLOCO 2: Formulário claramente separado em cartão claro -->
             <div class="summary-form-card">
               <div class="form-card-head">
-                <span class="form-step-tag">PASSO 2 — ENVIE SUA SOLICITAÇÃO</span>
-                <h3>Receba seu orçamento detalhado</h3>
-                <p>Preencha seus dados abaixo. A configuração selecionada acima será enviada automaticamente.</p>
+                <h3>Entraremos em contato para fazer seu orçamento</h3>
               </div>
 
               <form class="summary-form" id="nomadForm" action="../forms/send_landingpage_nomad8cc-form.php" method="post"
@@ -658,9 +653,9 @@
                     <input type="email" id="email" name="email" placeholder="voce@exemplo.com" required>
                   </div>
                   <div class="form-field form-field--full">
-                    <label for="message">Dúvidas ou observações (opcional)</label>
+                    <label for="message">Dúvidas ou observações </label>
                     <textarea id="message" name="message" rows="3"
-                      placeholder="Conte se deseja alguma condição especial, prazo ou detalhe adicional."></textarea>
+                      placeholder="(Texto opcional)"></textarea>
                   </div>
                 </div>
 
@@ -672,7 +667,7 @@
 
                 <div class="form-submit-row">
                   <button type="submit" class="btn-pill btn-pill--dark summary-submit" id="nomadSubmitBtn">
-                    ENVIAR ORÇAMENTO <i class="bi bi-arrow-right"></i>
+                    SOLICITAR ORÇAMENTO <i class="bi bi-arrow-right"></i>
                   </button>
                 </div>
 
@@ -694,13 +689,7 @@
       <div class="footer-grid">
         <div class="footer-brand-col">
           <a href="../index.html" class="footer-logo" aria-label="Mastro D'Ascia Náutica">
-            <img src="../assets/img/logo azul.png" alt="Mastro D'Ascia">
-          </a>
-          <p class="footer-kicker">FALE COM UM CONSULTOR</p>
-          <p class="footer-tagline">Engenharia naval brasileira especializada em catamarãs de alto desempenho.</p>
-          <a href="https://api.whatsapp.com/send?phone=5548991466864&text=Ol%C3%A1%2C%20vim%20pela%20landing%20da%20Nomad%208CC"
-            target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--dark footer-cta">
-            WHATSAPP <i class="bi bi-whatsapp"></i>
+            <img src="../assets/img/logo.png" alt="Mastro D'Ascia">
           </a>
         </div>
 
@@ -708,9 +697,9 @@
           <h4>PÁGINAS</h4>
           <ul>
             <li><a href="../index.html">Site Principal</a></li>
-            <li><a href="../portfolio/8CC.html">Ficha Técnica 8CC</a></li>
-            <li><a href="../customizacao.html#8CC">Customizador Geral</a></li>
-            <li><a href="../orcamento.html">Solicitar Orçamento</a></li>
+            <li><a href="../orcamento.html">Orçamento</a></li>
+            <li><a href="../videos.html">Galeria de Vídeos</a></li>
+            <li><a href="../artigos.html?artigo=manuais-tecnicos-para-download">Manuais Técnicos</a></li>
           </ul>
         </div>
 
@@ -727,12 +716,17 @@
 
         <div class="footer-col">
           <h4>CONTATO</h4>
-          <ul>
-            <li><a href="mailto:comercial@mastrodascia.com.br">comercial@mastrodascia.com.br</a></li>
-            <li><a href="https://api.whatsapp.com/send?phone=5548991466864" target="_blank"
-                rel="noopener noreferrer">+55 (48) 99146-6864</a></li>
-            <li><a href="#top">Voltar ao topo</a></li>
-          </ul>
+          <div class="footer-contact-list">
+            <a href="mailto:comercial@mastrodascia.com.br" class="footer-contact-btn">
+              <i class="bi bi-envelope"></i>
+              <span>E-mail</span>
+            </a>
+            <a href="https://api.whatsapp.com/send?phone=5548991466864&text=Ol%C3%A1%2C%20vim%20pela%20landing%20da%20Nomad%208CC"
+              target="_blank"               rel="noopener noreferrer" class="footer-contact-btn">
+              <i class="bi bi-whatsapp"></i>
+              <span>WhatsApp</span>
+            </a>
+          </div>
         </div>
 
         <div class="footer-social-col">

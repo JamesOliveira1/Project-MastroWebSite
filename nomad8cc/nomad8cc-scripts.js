@@ -15,6 +15,65 @@ document.addEventListener('DOMContentLoaded', () => {
     yearEl.textContent = new Date().getFullYear();
   }
 
+  /* =========================================================================
+     0b. Parallax background layers (GPU-composited translate3d, batched reads)
+     ========================================================================= */
+  const parallaxLayers = Array.from(
+    document.querySelectorAll('.parallax-bg-element[data-speed]')
+  );
+  if (parallaxLayers.length) {
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let parallaxTicking = false;
+
+    const resetParallax = () => {
+      parallaxLayers.forEach((layer) => {
+        layer.style.transform = '';
+      });
+    };
+
+    const updateParallax = () => {
+      parallaxTicking = false;
+      if (reducedMotionQuery.matches) {
+        resetParallax();
+        return;
+      }
+
+      const vh = window.innerHeight;
+      // Batch DOM reads before writes to avoid forced synchronous layout
+      const updates = parallaxLayers.map((layer) => {
+        const host = layer.parentElement;
+        if (!host) return null;
+        const rect = host.getBoundingClientRect();
+        if (rect.bottom < -320 || rect.top > vh + 320) return null;
+        const speed = parseFloat(layer.dataset.speed) || 0.5;
+        const maxShift = parseFloat(layer.dataset.maxShift) || 100;
+        const centerOffset = rect.top + rect.height / 2 - vh / 2;
+        const shift = Math.max(-maxShift, Math.min(maxShift, -centerOffset * speed * 0.26));
+        return { layer, shift };
+      });
+
+      updates.forEach((entry) => {
+        if (!entry) return;
+        entry.layer.style.transform = `translate3d(0, ${entry.shift.toFixed(2)}px, 0)`;
+      });
+    };
+
+    const requestParallax = () => {
+      if (!parallaxTicking) {
+        parallaxTicking = true;
+        window.requestAnimationFrame(updateParallax);
+      }
+    };
+
+    window.addEventListener('scroll', requestParallax, { passive: true });
+    window.addEventListener('resize', requestParallax, { passive: true });
+    window.addEventListener('load', requestParallax);
+    if (typeof reducedMotionQuery.addEventListener === 'function') {
+      reducedMotionQuery.addEventListener('change', requestParallax);
+    }
+    updateParallax();
+  }
+
   const revealElements = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver(
@@ -34,22 +93,28 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =========================================================================
-     1. Curved Fan Photo Gallery + Lightbox
+     1. Draggable Photo Gallery Carousel + Pagination Dots + Lightbox
      ========================================================================= */
   const galleryItems = [
     { src: '../assets/img/produtos/8CC/foto (11).jpg', label: 'Proa Catamarã' },
-    { src: '../assets/img/produtos/8CC/foto (8).jpg', label: 'Popa & Parelha' },
+    { src: '../assets/img/produtos/8CC/foto (8).jpg', label: 'Popa' },
     { src: '../assets/img/produtos/8CC/foto (5).jpg', label: 'Console Central' },
-    { src: '../assets/img/produtos/8CC/foto (7).jpg', label: 'Assentos Premium' },
+    { src: '../assets/img/produtos/8CC/foto (7).jpg', label: 'Conforto da Cabine' },
     { src: '../assets/img/produtos/8CC/foto (10).jpg', label: 'Perfil em Navegação' },
     { src: '../assets/img/produtos/8CC/foto (3).jpg', label: 'Convés de Pesca' },
     { src: '../assets/img/produtos/8CC/foto (6).jpg', label: 'Posto de Comando' },
-    { src: '../assets/img/produtos/8CC/foto (16).jpg', label: 'Pronta para o Mar' }
+    { src: '../assets/img/produtos/8CC/foto (16).jpg', label: 'Pronta para o Mar' },
+    { src: '../assets/img/produtos/8CC/foto (2).jpg', label: 'Vista Superior do Deck' },
+    { src: '../assets/img/produtos/8CC/foto (4).jpg', label: 'Pegando velocidade' },
+    { src: '../assets/img/produtos/8CC/foto (9).jpg', label: 'Vista Aérea' },
+    { src: '../assets/img/produtos/8CC/foto (13).jpg', label: 'Perfil em Água' },
+    { src: '../assets/img/produtos/8CC/foto (14).jpg', label: 'Vista Frontal' },
+    { src: '../assets/img/produtos/8CC/foto (15).jpg', label: 'Tamanho ideal' },
+    { src: '../assets/img/produtos/8CC/desempenho.jpg', label: 'Desempenho' }
   ];
 
   const galleryTrack = document.getElementById('galleryTrack');
-  const galleryPrev = document.getElementById('galleryPrev');
-  const galleryNext = document.getElementById('galleryNext');
+  const galleryDots = document.getElementById('galleryDots');
 
   const lightbox = document.getElementById('galleryLightbox');
   const lightboxImg = document.getElementById('lightboxImg');
@@ -58,57 +123,186 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxPrev = document.getElementById('lightboxPrev');
   const lightboxNext = document.getElementById('lightboxNext');
 
-  let galleryOffset = 0;
   let activeLightboxIndex = 0;
+  let galleryDidDrag = false;
+  let galleryPageCount = 1;
 
-  function renderGallery(animate = false) {
+  function renderGallery() {
     if (!galleryTrack) return;
+    galleryTrack.innerHTML = '';
 
-    const buildCards = () => {
-      galleryTrack.innerHTML = '';
-      for (let slot = 0; slot < 4; slot += 1) {
-        const idx = (galleryOffset + slot) % galleryItems.length;
-        const item = galleryItems[idx];
+    galleryItems.forEach((item, idx) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'gallery-card';
+      card.setAttribute('aria-label', `Ampliar foto: ${item.label}`);
 
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'gallery-card';
-        card.dataset.slot = String(slot);
-        card.setAttribute('aria-label', `Ampliar foto: ${item.label}`);
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = `Nomad 8CC — ${item.label}`;
+      img.loading = idx < 4 ? 'eager' : 'lazy';
+      img.draggable = false;
 
-        const img = document.createElement('img');
-        img.src = item.src;
-        img.alt = `Nomad 8CC — ${item.label}`;
-        img.loading = slot < 4 ? 'eager' : 'lazy';
+      const caption = document.createElement('span');
+      caption.className = 'gallery-card-caption';
+      caption.textContent = item.label;
 
-        const caption = document.createElement('span');
-        caption.className = 'gallery-card-caption';
-        caption.textContent = item.label;
+      card.appendChild(img);
+      card.appendChild(caption);
+      card.addEventListener('click', () => {
+        if (galleryDidDrag) return;
+        openLightbox(idx);
+      });
+      galleryTrack.appendChild(card);
+    });
+  }
 
-        card.appendChild(img);
-        card.appendChild(caption);
-        card.addEventListener('click', () => openLightbox(idx));
-        galleryTrack.appendChild(card);
-      }
-    };
+  function getGalleryMetrics() {
+    if (!galleryTrack) return { maxScroll: 0, pageCount: 1, step: 1 };
+    const maxScroll = Math.max(0, galleryTrack.scrollWidth - galleryTrack.clientWidth);
+    const pageWidth = Math.max(galleryTrack.clientWidth * 0.92, 1);
+    const pageCount = maxScroll <= 4 ? 1 : Math.ceil(maxScroll / pageWidth) + 1;
+    const step = pageCount > 1 ? maxScroll / (pageCount - 1) : 1;
+    return { maxScroll, pageCount, step };
+  }
 
-    if (!animate) {
-      buildCards();
+  function renderGalleryDots() {
+    if (!galleryTrack || !galleryDots) return;
+    const { pageCount } = getGalleryMetrics();
+    galleryPageCount = pageCount;
+    galleryDots.innerHTML = '';
+
+    if (pageCount <= 1) return;
+
+    for (let i = 0; i < pageCount; i += 1) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'gallery-dot';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', `Ir para página ${i + 1} da galeria`);
+      dot.addEventListener('click', () => {
+        const { step, maxScroll } = getGalleryMetrics();
+        const targetLeft = i === pageCount - 1 ? maxScroll : i * step;
+        galleryTrack.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      });
+      galleryDots.appendChild(dot);
+    }
+
+    updateActiveDot();
+  }
+
+  function updateGalleryCurve() {
+    if (!galleryTrack) return;
+    const cards = galleryTrack.querySelectorAll('.gallery-card');
+    if (!cards.length) return;
+
+    // On tablet/mobile keep clean flat cards matching responsive CSS
+    if (window.innerWidth <= 900) {
+      cards.forEach((card) => {
+        card.style.removeProperty('--fan-h');
+        card.style.removeProperty('--fan-ry');
+        card.style.removeProperty('--fan-ty');
+      });
       return;
     }
 
-    galleryTrack.querySelectorAll('.gallery-card').forEach((card) => {
-      card.classList.add('is-swapping');
-    });
+    const trackRect = galleryTrack.getBoundingClientRect();
+    const trackCenter = trackRect.left + trackRect.width / 2;
+    const halfSpan = Math.max(trackRect.width * 0.42, 1);
 
-    window.setTimeout(() => {
-      buildCards();
-    }, 180);
+    cards.forEach((card) => {
+      const rect = card.getBoundingClientRect();
+      const cardCenter = rect.left + rect.width / 2;
+      // Normalized position across viewport: -1 (far left) .. 0 (center) .. +1 (far right)
+      const norm = Math.max(-1.15, Math.min(1.15, (cardCenter - trackCenter) / halfSpan));
+      const absNorm = Math.abs(norm);
+
+      // Exact original silhouette:
+      // center pair (~±0.32): height ~390px, rotateY ~±4deg, translateY ~-6px
+      // outer pair  (~±0.95): height ~360px, rotateY ~±10deg, translateY ~+8px
+      const ry = (-norm * 10.5).toFixed(2);
+      const t = Math.max(0, Math.min(1, (absNorm - 0.3) / 0.65));
+      const height = (390 - t * 30).toFixed(1);
+      const ty = (-6 + t * 14).toFixed(1);
+
+      card.style.setProperty('--fan-h', `${height}px`);
+      card.style.setProperty('--fan-ry', `${ry}deg`);
+      card.style.setProperty('--fan-ty', `${ty}px`);
+    });
   }
 
-  function shiftGallery(delta) {
-    galleryOffset = (galleryOffset + delta + galleryItems.length) % galleryItems.length;
-    renderGallery(true);
+  function updateActiveDot() {
+    if (!galleryTrack || !galleryDots) return;
+    const dots = Array.from(galleryDots.querySelectorAll('.gallery-dot'));
+    if (!dots.length) return;
+    const { maxScroll, step } = getGalleryMetrics();
+    const rawIdx = maxScroll <= 4 ? 0 : Math.round(galleryTrack.scrollLeft / step);
+    const activeIdx = Math.max(0, Math.min(dots.length - 1, rawIdx));
+
+    dots.forEach((dot, idx) => {
+      const isActive = idx === activeIdx;
+      dot.classList.toggle('is-active', isActive);
+      dot.setAttribute('aria-selected', String(isActive));
+    });
+  }
+
+  function enableGalleryDrag() {
+    if (!galleryTrack) return;
+    let isPointerDown = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+
+    galleryTrack.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      isPointerDown = true;
+      galleryDidDrag = false;
+      startX = event.clientX;
+      startScrollLeft = galleryTrack.scrollLeft;
+      galleryTrack.classList.add('is-dragging');
+    });
+
+    window.addEventListener('pointermove', (event) => {
+      if (!isPointerDown) return;
+      const deltaX = event.clientX - startX;
+      if (Math.abs(deltaX) > 6) {
+        galleryDidDrag = true;
+      }
+      if (galleryDidDrag) {
+        galleryTrack.scrollLeft = startScrollLeft - deltaX;
+      }
+    });
+
+    const stopDrag = () => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      galleryTrack.classList.remove('is-dragging');
+      window.setTimeout(() => {
+        galleryDidDrag = false;
+      }, 40);
+    };
+
+    window.addEventListener('pointerup', stopDrag);
+    window.addEventListener('pointercancel', stopDrag);
+
+    let scrollRaf = null;
+    galleryTrack.addEventListener('scroll', () => {
+      if (scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(() => {
+        updateActiveDot();
+        updateGalleryCurve();
+        scrollRaf = null;
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      const { pageCount } = getGalleryMetrics();
+      if (pageCount !== galleryPageCount) {
+        renderGalleryDots();
+      } else {
+        updateActiveDot();
+      }
+      updateGalleryCurve();
+    });
   }
 
   function openLightbox(index) {
@@ -138,10 +332,15 @@ document.addEventListener('DOMContentLoaded', () => {
     updateLightbox();
   }
 
-  renderGallery(false);
+  renderGallery();
+  renderGalleryDots();
+  updateGalleryCurve();
+  enableGalleryDrag();
+  window.addEventListener('load', () => {
+    renderGalleryDots();
+    updateGalleryCurve();
+  });
 
-  if (galleryPrev) galleryPrev.addEventListener('click', () => shiftGallery(-1));
-  if (galleryNext) galleryNext.addEventListener('click', () => shiftGallery(1));
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
   if (lightboxPrev) lightboxPrev.addEventListener('click', () => shiftLightbox(-1));
   if (lightboxNext) lightboxNext.addEventListener('click', () => shiftLightbox(1));
@@ -376,7 +575,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           showFormMessage(
             (data && data.error) ||
-              'Não foi possível enviar agora. Tente novamente ou fale pelo WhatsApp.',
+            'Não foi possível enviar agora. Tente novamente ou fale pelo WhatsApp.',
             'error'
           );
         }
